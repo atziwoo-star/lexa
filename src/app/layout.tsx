@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   description,
   manifest: "/manifest.json",
   icons: {
-    icon: "/favicon.ico",
+    icon: [{ url: "/icons/icon-192.png", type: "image/png", sizes: "192x192" }],
     apple: "/icons/icon-192.png",
   },
   alternates: {
