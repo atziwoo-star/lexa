@@ -2,14 +2,14 @@ import { NextResponse } from "next/server";
 import { DateTime } from "luxon";
 import { prisma } from "@/lib/prisma";
 import { sendPushToUser } from "@/lib/push";
+import { isAuthorizedCron } from "@/lib/cron-auth";
 
 // Runs once a day via Vercel Cron (see vercel.json). Warns a student once,
 // a few days before an hour package with remaining hours expires.
 const WARNING_WINDOW_DAYS = 3;
 
 export async function GET(request: Request) {
-  const authHeader = request.headers.get("authorization");
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!isAuthorizedCron(request)) {
     return NextResponse.json({ error: "Not authorized" }, { status: 401 });
   }
 

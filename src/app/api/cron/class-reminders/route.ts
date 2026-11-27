@@ -3,6 +3,7 @@ import { DateTime } from "luxon";
 import { prisma } from "@/lib/prisma";
 import { sendPushToUser } from "@/lib/push";
 import { idiomaLabels } from "@/lib/labels";
+import { isAuthorizedCron } from "@/lib/cron-auth";
 
 // Not called by Vercel Cron — the Hobby plan only allows daily schedules,
 // too coarse for a "class starts soon" reminder. An external scheduler
@@ -16,8 +17,7 @@ const REMINDER_WINDOW_START_MINUTES = 15;
 const REMINDER_WINDOW_END_MINUTES = 30;
 
 export async function GET(request: Request) {
-  const authHeader = request.headers.get("authorization");
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!isAuthorizedCron(request)) {
     return NextResponse.json({ error: "Not authorized" }, { status: 401 });
   }
 

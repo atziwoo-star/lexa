@@ -2,12 +2,12 @@ import { NextResponse } from "next/server";
 import { DateTime } from "luxon";
 import { prisma } from "@/lib/prisma";
 import { getConferenceRecordingFile, shareRecording, deleteRecording } from "@/lib/google";
+import { isAuthorizedCron } from "@/lib/cron-auth";
 
 const RETENTION_DAYS = 14;
 
 export async function GET(request: Request) {
-  const authHeader = request.headers.get("authorization");
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!isAuthorizedCron(request)) {
     return NextResponse.json({ error: "Not authorized" }, { status: 401 });
   }
 

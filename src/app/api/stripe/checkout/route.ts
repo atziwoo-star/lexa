@@ -6,7 +6,7 @@ import { getHourlyPriceUsd } from "@/lib/settings";
 import { getUsdToMxnRate } from "@/lib/fx";
 
 const checkoutSchema = z.object({
-  horas: z.number().positive().max(100),
+  horas: z.number().int().positive().max(100),
 });
 
 export async function POST(request: Request) {

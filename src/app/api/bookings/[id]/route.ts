@@ -28,20 +28,30 @@ export async function DELETE(
   // Free cancellation up to 24h before class; after that the hour is still consumed.
   const refunded = new Date() < booking.fechaLimiteCancelacion;
 
-  await prisma.$transaction([
-    prisma.booking.update({
-      where: { id },
+  // The status check happens inside the write, so two concurrent cancels
+  // can't both succeed and give back the hour twice.
+  const cancelled = await prisma.$transaction(async (tx) => {
+    const { count } = await tx.booking.updateMany({
+      where: { id, estado: "CONFIRMADA" },
       data: { estado: "CANCELADA" },
-    }),
-    ...(refunded
-      ? [
-          prisma.hourPackage.update({
-            where: { id: booking.hourPackageId },
-            data: { horasConsumidas: { decrement: booking.horasConsumidas } },
-          }),
-        ]
-      : []),
-  ]);
+    });
+    if (count === 0) return false;
+
+    if (refunded) {
+      await tx.hourPackage.update({
+        where: { id: booking.hourPackageId },
+        data: { horasConsumidas: { decrement: booking.horasConsumidas } },
+      });
+    }
+    return true;
+  });
+
+  if (!cancelled) {
+    return NextResponse.json(
+      { error: "This booking is already cancelled" },
+      { status: 409 },
+    );
+  }
 
   return NextResponse.json({ refunded });
 }
