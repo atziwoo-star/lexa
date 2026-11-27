@@ -70,7 +70,7 @@ export function BookClassPanel() {
       <select
         value={idioma}
         onChange={(e) => setIdioma(e.target.value)}
-        className="w-fit rounded border px-3 py-2 outline-none transition-colors focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30"
+        className="w-fit rounded border px-3 py-2 outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
       >
         {Object.entries(idiomaLabels).map(([value, label]) => (
           <option key={value} value={value}>
@@ -79,7 +79,7 @@ export function BookClassPanel() {
         ))}
       </select>
 
-      {message && <p className="text-sm text-indigo-700">{message}</p>}
+      {message && <p className="text-sm text-brand-700">{message}</p>}
       {loading && <p className="text-sm text-neutral-600">Loading...</p>}
       {!loading && slots.length === 0 && (
         <p className="text-sm text-neutral-600">
@@ -110,7 +110,7 @@ export function BookClassPanel() {
               <button
                 onClick={() => handleBook(slot.id)}
                 disabled={bookingId === slot.id}
-                className="rounded bg-indigo-600 px-3 py-1.5 text-sm text-white transition-all hover:scale-[1.03] hover:bg-indigo-500 hover:shadow-md active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:shadow-none"
+                className="rounded bg-brand-600 px-3 py-1.5 text-sm text-white transition-all hover:scale-[1.03] hover:bg-brand-500 hover:shadow-md active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:shadow-none"
               >
                 {bookingId === slot.id ? "Booking..." : "Book"}
               </button>

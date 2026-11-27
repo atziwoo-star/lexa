@@ -4,7 +4,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { getHourlyPriceUsd } from "@/lib/settings";
 import { SignOutButton } from "@/components/sign-out-button";
 import { Reveal } from "@/components/reveal";
-import { OrbitaMark } from "@/components/orbita-mark";
+import { LexaWordmark } from "@/components/lexa-logo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const hourlyPriceUsd = await getHourlyPriceUsd();
@@ -124,10 +124,7 @@ export default async function Home() {
       />
       <header className="sticky top-0 z-10 border-b border-transparent bg-background/80 backdrop-blur-sm">
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-6">
-          <span className="flex flex-col items-center gap-1">
-            <OrbitaMark size={26} />
-            <span className="text-lg font-semibold leading-none">Lexa</span>
-          </span>
+          <LexaWordmark size={28} />
           <nav className="flex items-center gap-4 text-sm">
             {user ? (
               <>
@@ -149,7 +146,7 @@ export default async function Home() {
                 </Link>
                 <Link
                   href="/register"
-                  className="rounded bg-indigo-600 px-3 py-1.5 text-white transition-all hover:scale-105 hover:bg-indigo-500 active:scale-95"
+                  className="rounded bg-brand-600 px-3 py-1.5 text-white transition-all hover:scale-105 hover:bg-brand-500 active:scale-95"
                 >
                   Sign up
                 </Link>
@@ -163,11 +160,11 @@ export default async function Home() {
         <section className="relative overflow-hidden">
           <div
             aria-hidden
-            className="animate-blob pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-[80%] rounded-full bg-indigo-400/20 blur-3xl dark:bg-indigo-500/10"
+            className="animate-blob pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-[80%] rounded-full bg-brand-400/20 blur-3xl dark:bg-brand-500/10"
           />
           <div
             aria-hidden
-            className="animate-blob pointer-events-none absolute top-0 left-1/2 h-72 w-72 translate-x-[20%] rounded-full bg-purple-400/20 blur-3xl dark:bg-purple-500/10"
+            className="animate-blob pointer-events-none absolute top-0 left-1/2 h-72 w-72 translate-x-[20%] rounded-full bg-accent-400/20 blur-3xl dark:bg-accent-500/10"
             style={{ animationDelay: "-7s" }}
           />
           <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center gap-6 px-6 py-20 text-center">
@@ -188,7 +185,7 @@ export default async function Home() {
               {user ? (
                 <Link
                   href={dashboardPath}
-                  className="rounded bg-indigo-600 px-5 py-2.5 text-white transition-all hover:scale-105 hover:bg-indigo-500 hover:shadow-lg active:scale-95"
+                  className="rounded bg-brand-600 px-5 py-2.5 text-white transition-all hover:scale-105 hover:bg-brand-500 hover:shadow-lg active:scale-95"
                 >
                   Go to dashboard
                 </Link>
@@ -196,7 +193,7 @@ export default async function Home() {
                 <>
                   <Link
                     href="/register"
-                    className="rounded bg-indigo-600 px-5 py-2.5 text-white transition-all hover:scale-105 hover:bg-indigo-500 hover:shadow-lg active:scale-95"
+                    className="rounded bg-brand-600 px-5 py-2.5 text-white transition-all hover:scale-105 hover:bg-brand-500 hover:shadow-lg active:scale-95"
                   >
                     Get started
                   </Link>
@@ -221,8 +218,8 @@ export default async function Home() {
           <div className="grid gap-6 sm:grid-cols-3">
             {steps.map((step, i) => (
               <Reveal key={step.title} delay={i * 100}>
-                <div className="group h-full rounded border px-5 py-6 transition-all hover:-translate-y-1 hover:border-indigo-300 hover:shadow-md">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 text-sm font-medium text-white transition-transform group-hover:scale-110">
+                <div className="group h-full rounded border px-5 py-6 transition-all hover:-translate-y-1 hover:border-brand-300 hover:shadow-md">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-sm font-medium text-white transition-transform group-hover:scale-110">
                     {i + 1}
                   </span>
                   <h3 className="mt-3 text-lg font-medium">{step.title}</h3>
@@ -243,7 +240,7 @@ export default async function Home() {
             {languages.map((lang, i) => (
               <Reveal key={lang.name} delay={i * 100}>
                 <div className="group h-full rounded border bg-neutral-50 px-5 py-6 transition-all hover:-translate-y-1 hover:shadow-md dark:bg-neutral-900">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-sm font-semibold text-white transition-transform group-hover:scale-110">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-accent-500 text-sm font-semibold text-white transition-transform group-hover:scale-110">
                     {lang.code}
                   </span>
                   <h3 className="mt-3 text-lg font-medium">{lang.name}</h3>
@@ -265,8 +262,8 @@ export default async function Home() {
           <div className="grid gap-6 sm:grid-cols-2">
             {reasons.map((reason, i) => (
               <Reveal key={reason.title} delay={i * 100}>
-                <div className="group flex h-full gap-4 rounded border px-5 py-6 transition-all hover:-translate-y-1 hover:border-indigo-300 hover:shadow-md">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-indigo-600 transition-transform group-hover:scale-110 dark:bg-indigo-950">
+                <div className="group flex h-full gap-4 rounded border px-5 py-6 transition-all hover:-translate-y-1 hover:border-brand-300 hover:shadow-md">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600 transition-transform group-hover:scale-110 dark:bg-brand-950">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 24 24"
@@ -300,7 +297,7 @@ export default async function Home() {
             </p>
             <Link
               href={user ? dashboardPath : "/register"}
-              className="rounded bg-indigo-600 px-5 py-2.5 text-white transition-all hover:scale-105 hover:bg-indigo-500 hover:shadow-lg active:scale-95"
+              className="rounded bg-brand-600 px-5 py-2.5 text-white transition-all hover:scale-105 hover:bg-brand-500 hover:shadow-lg active:scale-95"
             >
               {user ? "Go to dashboard" : "Get started"}
             </Link>

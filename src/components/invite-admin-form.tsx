@@ -47,7 +47,7 @@ export function InviteAdminForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-3 rounded border p-4 transition-colors focus-within:border-indigo-300"
+      className="flex flex-col gap-3 rounded border p-4 transition-colors focus-within:border-brand-300"
     >
       <div className="grid gap-3 sm:grid-cols-2">
         <input
@@ -56,7 +56,7 @@ export function InviteAdminForm() {
           placeholder="Name"
           value={nombre}
           onChange={(e) => setNombre(e.target.value)}
-          className="rounded border px-3 py-2 text-sm outline-none transition-colors focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30"
+          className="rounded border px-3 py-2 text-sm outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
         />
         <input
           type="email"
@@ -64,7 +64,7 @@ export function InviteAdminForm() {
           placeholder="Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="rounded border px-3 py-2 text-sm outline-none transition-colors focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30"
+          className="rounded border px-3 py-2 text-sm outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
         />
       </div>
 
@@ -74,7 +74,7 @@ export function InviteAdminForm() {
       <button
         type="submit"
         disabled={loading}
-        className="self-start rounded bg-indigo-600 px-3 py-1.5 text-sm text-white transition-all hover:scale-[1.03] hover:bg-indigo-500 hover:shadow-md active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:shadow-none"
+        className="self-start rounded bg-brand-600 px-3 py-1.5 text-sm text-white transition-all hover:scale-[1.03] hover:bg-brand-500 hover:shadow-md active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:shadow-none"
       >
         {loading ? "Sending..." : "Send admin invite"}
       </button>

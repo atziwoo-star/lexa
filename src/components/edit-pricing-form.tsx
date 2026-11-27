@@ -40,7 +40,7 @@ export function EditPricingForm({ precioPorHoraUsd }: { precioPorHoraUsd: number
         </p>
         <button
           onClick={() => setEditing(true)}
-          className="text-xs text-indigo-600 underline transition-colors hover:text-indigo-500"
+          className="text-xs text-brand-600 underline transition-colors hover:text-brand-500"
         >
           Edit
         </button>
@@ -58,13 +58,13 @@ export function EditPricingForm({ precioPorHoraUsd }: { precioPorHoraUsd: number
         required
         value={value}
         onChange={(e) => setValue(e.target.value)}
-        className="w-24 rounded border px-2 py-1 text-sm outline-none transition-colors focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30"
+        className="w-24 rounded border px-2 py-1 text-sm outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
       />
       <span className="text-sm text-neutral-600">/hour</span>
       <button
         type="submit"
         disabled={loading}
-        className="rounded bg-indigo-600 px-2 py-1 text-xs text-white transition-all hover:scale-105 hover:bg-indigo-500 active:scale-95 disabled:opacity-50 disabled:hover:scale-100"
+        className="rounded bg-brand-600 px-2 py-1 text-xs text-white transition-all hover:scale-105 hover:bg-brand-500 active:scale-95 disabled:opacity-50 disabled:hover:scale-100"
       >
         {loading ? "Saving..." : "Save"}
       </button>

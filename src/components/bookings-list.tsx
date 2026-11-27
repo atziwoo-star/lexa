@@ -51,7 +51,7 @@ export function BookingsList({
 
   return (
     <div className="flex flex-col gap-3">
-      {message && <p className="text-sm text-indigo-700">{message}</p>}
+      {message && <p className="text-sm text-brand-700">{message}</p>}
 
       {bookings.length === 0 ? (
         <p className="text-sm text-neutral-600">No upcoming classes.</p>
@@ -81,7 +81,7 @@ export function BookingsList({
                     href={`/class/${booking.slotId}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded bg-indigo-600 px-3 py-1.5 text-sm text-white transition-all hover:scale-[1.03] hover:bg-indigo-500 hover:shadow-md active:scale-95"
+                    className="rounded bg-brand-600 px-3 py-1.5 text-sm text-white transition-all hover:scale-[1.03] hover:bg-brand-500 hover:shadow-md active:scale-95"
                   >
                     Join class
                   </Link>

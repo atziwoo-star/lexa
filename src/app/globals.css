@@ -5,6 +5,27 @@
   --foreground: #171717;
 }
 
+@theme {
+  /* Lexa Lab brand: deep teal from the logo (primary) and coral-orange (accent). */
+  --color-brand-50: #f0f8f7;
+  --color-brand-100: #d9efec;
+  --color-brand-200: #b3dfda;
+  --color-brand-300: #7cc4bd;
+  --color-brand-400: #4aa39c;
+  --color-brand-500: #2d8781;
+  --color-brand-600: #22706b;
+  --color-brand-700: #1d5c5a;
+  --color-brand-800: #184a49;
+  --color-brand-900: #143c3c;
+  --color-brand-950: #0b2727;
+  --color-accent-50: #fef3ef;
+  --color-accent-100: #fde3d9;
+  --color-accent-400: #f0744f;
+  --color-accent-500: #e4532e;
+  --color-accent-600: #c8421f;
+  --color-accent-700: #a8361b;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

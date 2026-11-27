@@ -47,7 +47,7 @@ export function MakeAdminButton({
       <button
         onClick={handleClick}
         disabled={loading}
-        className="text-xs text-indigo-600 underline transition-colors hover:text-indigo-500 disabled:opacity-50"
+        className="text-xs text-brand-600 underline transition-colors hover:text-brand-500 disabled:opacity-50"
       >
         {loading ? "Saving..." : "Make admin"}
       </button>

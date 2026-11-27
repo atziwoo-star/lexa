@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { OrbitaMark } from "@/components/orbita-mark";
+import { LexaWordmark } from "@/components/lexa-logo";
 
 export function AuthShell({
   title,
@@ -14,12 +14,11 @@ export function AuthShell({
     <div className="relative flex flex-1 items-center justify-center overflow-hidden px-6 py-12">
       <div
         aria-hidden
-        className="animate-blob pointer-events-none absolute top-1/3 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-indigo-400/20 blur-3xl dark:bg-indigo-500/10"
+        className="animate-blob pointer-events-none absolute top-1/3 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-brand-400/20 blur-3xl dark:bg-brand-500/10"
       />
       <div className="animate-fade-in-up relative flex w-full max-w-sm flex-col gap-4 rounded-lg border bg-background/80 p-8 shadow-sm backdrop-blur-sm">
-        <Link href="/" className="flex flex-col items-center gap-1 self-center">
-          <OrbitaMark size={30} />
-          <span className="text-lg font-semibold leading-none">Lexa</span>
+        <Link href="/" className="self-center">
+          <LexaWordmark size={32} />
         </Link>
         <div>
           <h1 className="text-xl font-semibold">{title}</h1>
