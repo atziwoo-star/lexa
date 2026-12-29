@@ -5,6 +5,7 @@ import { getHourlyPriceUsd } from "@/lib/settings";
 import { SignOutButton } from "@/components/sign-out-button";
 import { Reveal } from "@/components/reveal";
 import { LexaWordmark } from "@/components/lexa-logo";
+import { MethodologySection } from "@/components/methodology-section";
 
 export async function generateMetadata(): Promise<Metadata> {
   const hourlyPriceUsd = await getHourlyPriceUsd();
@@ -285,6 +286,15 @@ export default async function Home() {
               </Reveal>
             ))}
           </div>
+        </section>
+
+        <section
+          id="methodology"
+          className="mx-auto w-full max-w-5xl scroll-mt-24 px-6 py-16"
+        >
+          <Reveal>
+            <MethodologySection />
+          </Reveal>
         </section>
 
         <section className="mx-auto flex w-full max-w-3xl flex-col items-center gap-4 px-6 py-16 text-center">
