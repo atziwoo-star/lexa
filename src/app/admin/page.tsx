@@ -12,6 +12,7 @@ import { EditTeacherButton } from "@/components/edit-teacher-button";
 import { EditPricingForm } from "@/components/edit-pricing-form";
 import { InviteAdminForm } from "@/components/invite-admin-form";
 import { MakeAdminButton } from "@/components/make-admin-button";
+import { AnalyticsSummary } from "@/components/analytics-summary";
 
 function formatUsd(amount: number) {
   return amount.toLocaleString("en-US", {
@@ -133,6 +134,11 @@ export default async function AdminPage() {
             {formatUsd(totalRevenueUsd)} all-time
           </p>
         </div>
+      </section>
+
+      <section>
+        <h2 className="mb-3 text-lg font-semibold">Activity</h2>
+        <AnalyticsSummary />
       </section>
 
       <section>

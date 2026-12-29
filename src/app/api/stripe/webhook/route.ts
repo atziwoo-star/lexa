@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { DateTime } from "luxon";
 import { getStripe } from "@/lib/stripe";
 import { prisma } from "@/lib/prisma";
+import { trackEvent } from "@/lib/analytics";
 
 export async function POST(request: Request) {
   const signature = request.headers.get("stripe-signature");
@@ -75,6 +76,11 @@ export async function POST(request: Request) {
               referenciaStripe: session.id,
             },
           });
+        });
+
+        await trackEvent("hours_purchased", {
+          userId,
+          props: { horas, montoUsd },
         });
       }
     }

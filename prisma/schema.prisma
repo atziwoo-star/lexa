@@ -100,6 +100,22 @@ model PushSubscription {
   @@map("push_subscriptions")
 }
 
+// Evento de interacción de la app (reservas, clases, compras, etc.). Sin FK
+// a users: los eventos sobreviven si se borra un usuario, y solo guardan el
+// id interno, nunca email ni nombre.
+model AnalyticsEvent {
+  id          String   @id @default(cuid())
+  nombre      String
+  rol         Rol?
+  userId      String?  @map("user_id")
+  propiedades Json?
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@index([nombre, createdAt])
+  @@index([createdAt])
+  @@map("analytics_events")
+}
+
 model Teacher {
   id          String   @id @default(cuid())
   userId      String   @unique @map("user_id")

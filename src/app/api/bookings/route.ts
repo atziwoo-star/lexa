@@ -3,6 +3,7 @@ import { z } from "zod";
 import { DateTime } from "luxon";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
+import { trackEvent } from "@/lib/analytics";
 
 const createBookingSchema = z.object({
   slotId: z.string(),
@@ -86,6 +87,11 @@ export async function POST(request: Request) {
             .toJSDate(),
         },
       });
+    });
+
+    await trackEvent("booking_created", {
+      userId: user.id,
+      rol: user.rol,
     });
 
     return NextResponse.json(booking, { status: 201 });

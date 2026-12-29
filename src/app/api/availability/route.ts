@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
+import { trackEvent } from "@/lib/analytics";
 
 const idiomaSchema = z.enum(["INGLES", "ESPANOL", "COREANO"]);
 
@@ -86,6 +87,12 @@ export async function POST(request: Request) {
       inicioUtc,
       finUtc,
     },
+  });
+
+  await trackEvent("availability_published", {
+    userId: user.id,
+    rol: user.rol,
+    props: { idioma: body.idioma },
   });
 
   return NextResponse.json(slot, { status: 201 });

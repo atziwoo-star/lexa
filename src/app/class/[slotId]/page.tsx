@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { createMeetEvent } from "@/lib/google";
 import { isClassJoinable } from "@/lib/class-join-window";
 import { idiomaLabels } from "@/lib/labels";
+import { trackEvent } from "@/lib/analytics";
 
 export default async function ClassPage({
   params,
@@ -59,6 +60,12 @@ export default async function ClassPage({
       },
     });
   }
+
+  await trackEvent("class_joined", {
+    userId: user.id,
+    rol: user.rol,
+    props: { asTeacher: isTeacher },
+  });
 
   redirect(classSession.meetUrl!);
 }

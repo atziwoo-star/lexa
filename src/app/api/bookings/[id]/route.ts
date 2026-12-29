@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
+import { trackEvent } from "@/lib/analytics";
 
 export async function DELETE(
   _request: Request,
@@ -52,6 +53,12 @@ export async function DELETE(
       { status: 409 },
     );
   }
+
+  await trackEvent("booking_cancelled", {
+    userId: user.id,
+    rol: user.rol,
+    props: { refunded },
+  });
 
   return NextResponse.json({ refunded });
 }
