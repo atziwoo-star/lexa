@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { idiomaLabels } from "@/lib/labels";
 
@@ -18,6 +18,25 @@ export function PromoteStudentButton({ userId }: { userId: string }) {
   const [zonaHoraria, setZonaHoraria] = useState(browserTimezone);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const firstFieldRef = useRef<HTMLInputElement>(null);
+  const restoreFocus = useRef(false);
+
+  // Move focus into the editor when it opens, and back to its trigger button
+  // when it is cancelled, so keyboard users never lose their place.
+  useEffect(() => {
+    if (open) {
+      firstFieldRef.current?.focus();
+    } else if (restoreFocus.current) {
+      restoreFocus.current = false;
+      triggerRef.current?.focus();
+    }
+  }, [open]);
+
+  function closeEditor() {
+    restoreFocus.current = true;
+    setOpen(false);
+  }
 
   function toggleIdioma(idioma: string) {
     setIdiomas((prev) =>
@@ -50,6 +69,7 @@ export function PromoteStudentButton({ userId }: { userId: string }) {
   if (!open) {
     return (
       <button
+        ref={triggerRef}
         onClick={() => setOpen(true)}
         className="text-xs text-brand-600 underline transition-colors hover:text-brand-500"
       >
@@ -59,11 +79,18 @@ export function PromoteStudentButton({ userId }: { userId: string }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-2 text-xs">
+    <form
+      onSubmit={handleSubmit}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") closeEditor();
+      }}
+      className="flex flex-col gap-2 text-xs"
+    >
       <div className="flex flex-wrap gap-2">
-        {idiomaOptions.map((idioma) => (
+        {idiomaOptions.map((idioma, i) => (
           <label key={idioma} className="flex items-center gap-1">
             <input
+              ref={i === 0 ? firstFieldRef : undefined}
               type="checkbox"
               checked={idiomas.includes(idioma)}
               onChange={() => toggleIdioma(idioma)}
@@ -94,7 +121,7 @@ export function PromoteStudentButton({ userId }: { userId: string }) {
         </button>
         <button
           type="button"
-          onClick={() => setOpen(false)}
+          onClick={closeEditor}
           className="underline transition-colors hover:text-neutral-600"
         >
           Cancel

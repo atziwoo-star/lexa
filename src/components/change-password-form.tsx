@@ -58,6 +58,7 @@ export function ChangePasswordForm({ email }: { email: string }) {
       <label className="flex flex-col gap-1 text-sm font-medium">
         <span>Current password</span>
         <input
+          autoComplete="current-password"
           type="password"
           required
           value={currentPassword}
@@ -68,6 +69,7 @@ export function ChangePasswordForm({ email }: { email: string }) {
       <label className="flex flex-col gap-1 text-sm font-medium">
         <span>New password</span>
         <input
+          autoComplete="new-password"
           type="password"
           required
           minLength={8}
@@ -79,6 +81,7 @@ export function ChangePasswordForm({ email }: { email: string }) {
       <label className="flex flex-col gap-1 text-sm font-medium">
         <span>Confirm new password</span>
         <input
+          autoComplete="new-password"
           type="password"
           required
           minLength={8}

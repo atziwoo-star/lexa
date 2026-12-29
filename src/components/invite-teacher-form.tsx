@@ -62,6 +62,7 @@ export function InviteTeacherForm() {
         <label className="flex flex-col gap-1 text-sm font-medium">
           <span>Name</span>
           <input
+            autoComplete="off"
             type="text"
             required
             value={nombre}
@@ -72,6 +73,7 @@ export function InviteTeacherForm() {
         <label className="flex flex-col gap-1 text-sm font-medium">
           <span>Email</span>
           <input
+            autoComplete="off"
             type="email"
             required
             value={email}

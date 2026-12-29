@@ -77,6 +77,7 @@ export function AcceptInviteForm() {
           <label className="flex flex-col gap-1 text-sm font-medium">
             <span>Password</span>
             <input
+              autoComplete="new-password"
               type="password"
               required
               minLength={8}

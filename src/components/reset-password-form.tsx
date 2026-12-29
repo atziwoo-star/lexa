@@ -84,6 +84,7 @@ export function ResetPasswordForm() {
           <label className="flex flex-col gap-1 text-sm font-medium">
             <span>New password</span>
             <input
+              autoComplete="new-password"
               type="password"
               required
               minLength={8}
@@ -95,6 +96,7 @@ export function ResetPasswordForm() {
           <label className="flex flex-col gap-1 text-sm font-medium">
             <span>Confirm new password</span>
             <input
+              autoComplete="new-password"
               type="password"
               required
               minLength={8}
