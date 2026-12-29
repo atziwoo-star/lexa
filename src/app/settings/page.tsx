@@ -5,6 +5,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { ChangePasswordForm } from "@/components/change-password-form";
 import { PushNotificationsToggle } from "@/components/push-notifications-toggle";
 import { SignOutButton } from "@/components/sign-out-button";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export const metadata: Metadata = {
   title: "Account settings",
@@ -25,6 +26,7 @@ export default async function SettingsPage() {
           <h1 className="text-xl font-semibold">Account settings</h1>
           <p className="text-sm text-neutral-600">{user.nombre}</p>
         </div>
+        <ThemeToggle />
         <SignOutButton />
       </header>
 

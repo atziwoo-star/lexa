@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LexaWordmark } from "@/components/lexa-logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export function AuthShell({
   title,
@@ -19,6 +20,7 @@ export function AuthShell({
         aria-hidden
         className="animate-blob pointer-events-none absolute top-1/3 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-brand-400/20 blur-3xl dark:bg-brand-500/10"
       />
+      <ThemeToggle className="absolute top-4 right-4 z-10" />
       <div className="animate-fade-in-up relative flex w-full max-w-sm flex-col gap-4 rounded-lg border bg-background/80 p-8 shadow-sm backdrop-blur-sm">
         <Link href="/" className="self-center">
           <LexaWordmark size={32} />

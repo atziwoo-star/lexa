@@ -6,6 +6,7 @@ import { BookingsList, type BookingForClient } from "@/components/bookings-list"
 import { BookClassPanel } from "@/components/book-class-panel";
 import { BuyHoursPanel } from "@/components/buy-hours-panel";
 import { SignOutButton } from "@/components/sign-out-button";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { PastClassesList, type PastClassForClient } from "@/components/past-classes-list";
 import { getHourlyPriceUsd } from "@/lib/settings";
 
@@ -77,6 +78,7 @@ export default async function StudentPage({
           >
             Settings
           </Link>
+          <ThemeToggle />
           <SignOutButton />
         </div>
       </header>

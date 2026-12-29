@@ -4,6 +4,7 @@ import { DateTime } from "luxon";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { SignOutButton } from "@/components/sign-out-button";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { idiomaLabels } from "@/lib/labels";
 import { InviteTeacherForm } from "@/components/invite-teacher-form";
 import { PromoteStudentButton } from "@/components/promote-student-button";
@@ -107,6 +108,7 @@ export default async function AdminPage() {
           >
             Settings
           </Link>
+          <ThemeToggle />
           <SignOutButton />
         </div>
       </header>

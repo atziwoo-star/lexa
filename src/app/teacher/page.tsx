@@ -8,6 +8,7 @@ import {
   type TeacherSlotForClient,
 } from "@/components/teacher-slots-list";
 import { SignOutButton } from "@/components/sign-out-button";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { PastClassesList, type PastClassForClient } from "@/components/past-classes-list";
 
 export default async function TeacherPage() {
@@ -72,6 +73,7 @@ export default async function TeacherPage() {
           >
             Settings
           </Link>
+          <ThemeToggle />
           <SignOutButton />
         </div>
       </header>

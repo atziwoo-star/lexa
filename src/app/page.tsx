@@ -6,6 +6,7 @@ import { SignOutButton } from "@/components/sign-out-button";
 import { Reveal } from "@/components/reveal";
 import { LexaWordmark } from "@/components/lexa-logo";
 import { MethodologySection } from "@/components/methodology-section";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export async function generateMetadata(): Promise<Metadata> {
   const hourlyPriceUsd = await getHourlyPriceUsd();
@@ -127,6 +128,7 @@ export default async function Home() {
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-6">
           <LexaWordmark size={28} />
           <nav className="flex items-center gap-4 text-sm">
+            <ThemeToggle />
             {user ? (
               <>
                 <Link

@@ -1,8 +1,13 @@
 @import "tailwindcss";
 
+/* Dark styles follow the `dark` class on <html>, set by the theme toggle
+   (or by the OS preference on a first visit; see components/theme-toggle.tsx). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  color-scheme: light;
 }
 
 @theme {
@@ -33,11 +38,10 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  color-scheme: dark;
 }
 
 body {
@@ -89,20 +93,18 @@ body {
 
 /* Dark mode: the light-theme grays and status colors fall below WCAG AA
    contrast on the near-black background, so lift them. */
-@media (prefers-color-scheme: dark) {
-  .text-neutral-500,
-  .text-neutral-600 {
-    color: #a3a3a3;
-  }
-  .text-brand-600 {
-    color: #4aa39c;
-  }
-  .text-red-600 {
-    color: #f87171;
-  }
-  .text-green-700 {
-    color: #4ade80;
-  }
+.dark .text-neutral-500,
+.dark .text-neutral-600 {
+  color: #a3a3a3;
+}
+.dark .text-brand-600 {
+  color: #4aa39c;
+}
+.dark .text-red-600 {
+  color: #f87171;
+}
+.dark .text-green-700 {
+  color: #4ade80;
 }
 
 @media (prefers-reduced-motion: reduce) {
