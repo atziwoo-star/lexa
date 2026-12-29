@@ -36,7 +36,7 @@ export function PastClassesList({ classes }: { classes: PastClassForClient[] }) 
                 href={c.grabacionUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded bg-brand-600 px-3 py-1.5 text-sm text-white transition-all hover:scale-[1.03] hover:bg-brand-500 hover:shadow-md active:scale-95"
+                className="rounded bg-brand-600 px-3 py-1.5 text-sm text-white transition-all hover:scale-[1.03] hover:bg-brand-700 hover:shadow-md active:scale-95"
               >
                 Watch recording<span className="sr-only"> (opens in a new tab)</span>
               </a>

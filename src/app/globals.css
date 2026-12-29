@@ -92,6 +92,9 @@ body {
   .text-neutral-600 {
     color: #a3a3a3;
   }
+  .text-brand-600 {
+    color: #4aa39c;
+  }
   .text-red-600 {
     color: #f87171;
   }

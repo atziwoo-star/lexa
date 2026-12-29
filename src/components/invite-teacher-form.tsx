@@ -114,7 +114,7 @@ export function InviteTeacherForm() {
       <button
         type="submit"
         disabled={loading || idiomas.length === 0}
-        className="self-start rounded bg-brand-600 px-3 py-1.5 text-sm text-white transition-all hover:scale-[1.03] hover:bg-brand-500 hover:shadow-md active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:shadow-none"
+        className="self-start rounded bg-brand-600 px-3 py-1.5 text-sm text-white transition-all hover:scale-[1.03] hover:bg-brand-700 hover:shadow-md active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:shadow-none"
       >
         {loading ? "Sending..." : "Send invite"}
       </button>

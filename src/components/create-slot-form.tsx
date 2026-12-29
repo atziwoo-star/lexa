@@ -102,7 +102,7 @@ export function CreateSlotForm({ idiomas }: { idiomas: string[] }) {
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded bg-brand-600 px-4 py-2 text-sm text-white transition-all hover:scale-[1.03] hover:bg-brand-500 hover:shadow-md active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:shadow-none sm:w-auto"
+        className="w-full rounded bg-brand-600 px-4 py-2 text-sm text-white transition-all hover:scale-[1.03] hover:bg-brand-700 hover:shadow-md active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:shadow-none sm:w-auto"
       >
         {loading ? "Publishing..." : "Publish slot"}
       </button>

@@ -147,7 +147,7 @@ export default async function Home() {
                 </Link>
                 <Link
                   href="/register"
-                  className="rounded bg-brand-600 px-3 py-1.5 text-white transition-all hover:scale-105 hover:bg-brand-500 active:scale-95"
+                  className="rounded bg-brand-600 px-3 py-1.5 text-white transition-all hover:scale-105 hover:bg-brand-700 active:scale-95"
                 >
                   Sign up
                 </Link>
@@ -186,7 +186,7 @@ export default async function Home() {
               {user ? (
                 <Link
                   href={dashboardPath}
-                  className="rounded bg-brand-600 px-5 py-2.5 text-white transition-all hover:scale-105 hover:bg-brand-500 hover:shadow-lg active:scale-95"
+                  className="rounded bg-brand-600 px-5 py-2.5 text-white transition-all hover:scale-105 hover:bg-brand-700 hover:shadow-lg active:scale-95"
                 >
                   Go to dashboard
                 </Link>
@@ -194,7 +194,7 @@ export default async function Home() {
                 <>
                   <Link
                     href="/register"
-                    className="rounded bg-brand-600 px-5 py-2.5 text-white transition-all hover:scale-105 hover:bg-brand-500 hover:shadow-lg active:scale-95"
+                    className="rounded bg-brand-600 px-5 py-2.5 text-white transition-all hover:scale-105 hover:bg-brand-700 hover:shadow-lg active:scale-95"
                   >
                     Get started
                   </Link>
@@ -308,7 +308,7 @@ export default async function Home() {
             </p>
             <Link
               href={user ? dashboardPath : "/register"}
-              className="rounded bg-brand-600 px-5 py-2.5 text-white transition-all hover:scale-105 hover:bg-brand-500 hover:shadow-lg active:scale-95"
+              className="rounded bg-brand-600 px-5 py-2.5 text-white transition-all hover:scale-105 hover:bg-brand-700 hover:shadow-lg active:scale-95"
             >
               {user ? "Go to dashboard" : "Get started"}
             </Link>

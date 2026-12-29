@@ -40,7 +40,7 @@ export function EditPricingForm({ precioPorHoraUsd }: { precioPorHoraUsd: number
         </p>
         <button
           onClick={() => setEditing(true)}
-          className="text-xs text-brand-600 underline transition-colors hover:text-brand-500"
+          className="text-xs text-brand-600 underline transition-colors hover:text-brand-700 dark:hover:text-brand-300"
         >
           Edit
         </button>
@@ -64,7 +64,7 @@ export function EditPricingForm({ precioPorHoraUsd }: { precioPorHoraUsd: number
       <button
         type="submit"
         disabled={loading}
-        className="rounded bg-brand-600 px-2 py-1 text-xs text-white transition-all hover:scale-105 hover:bg-brand-500 active:scale-95 disabled:opacity-50 disabled:hover:scale-100"
+        className="rounded bg-brand-600 px-2 py-1 text-xs text-white transition-all hover:scale-105 hover:bg-brand-700 active:scale-95 disabled:opacity-50 disabled:hover:scale-100"
       >
         {loading ? "Saving..." : "Save"}
       </button>

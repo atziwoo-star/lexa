@@ -70,7 +70,7 @@ export function MethodologySection() {
         aria-expanded={open}
         aria-controls="methodology-panel"
         onClick={() => setOpen((v) => !v)}
-        className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-brand-700 transition-colors hover:text-brand-500 dark:text-brand-300 dark:hover:text-brand-200"
+        className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-brand-700 transition-colors hover:text-brand-700 dark:hover:text-brand-300 dark:text-brand-300 dark:hover:text-brand-200"
       >
         {open ? content.close : content.open}
         <svg
