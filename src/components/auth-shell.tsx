@@ -11,7 +11,10 @@ export function AuthShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="relative flex flex-1 items-center justify-center overflow-hidden px-6 py-12">
+    <main
+      id="main-content"
+      className="relative flex flex-1 items-center justify-center overflow-hidden px-6 py-12"
+    >
       <div
         aria-hidden
         className="animate-blob pointer-events-none absolute top-1/3 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-brand-400/20 blur-3xl dark:bg-brand-500/10"
@@ -28,6 +31,6 @@ export function AuthShell({
         </div>
         {children}
       </div>
-    </div>
+    </main>
   );
 }

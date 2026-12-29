@@ -106,7 +106,7 @@ export function CreateSlotForm({ idiomas }: { idiomas: string[] }) {
       >
         {loading ? "Publishing..." : "Publish slot"}
       </button>
-      {error && <p className="w-full text-sm text-red-600">{error}</p>}
+      {error && <p role="alert" className="w-full text-sm text-red-600">{error}</p>}
     </form>
   );
 }

@@ -62,7 +62,7 @@ export function InviteTeacherForm() {
         <input
           type="text"
           required
-          placeholder="Name"
+          placeholder="Name" aria-label="Name"
           value={nombre}
           onChange={(e) => setNombre(e.target.value)}
           className="rounded border px-3 py-2 text-sm outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
@@ -70,7 +70,7 @@ export function InviteTeacherForm() {
         <input
           type="email"
           required
-          placeholder="Email"
+          placeholder="Email" aria-label="Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className="rounded border px-3 py-2 text-sm outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
@@ -102,8 +102,8 @@ export function InviteTeacherForm() {
         ))}
       </select>
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      {message && <p className="text-sm text-green-700">{message}</p>}
+      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+      {message && <p role="status" className="text-sm text-green-700">{message}</p>}
 
       <button
         type="submit"

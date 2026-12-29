@@ -98,7 +98,7 @@ export function EditTeacherButton({
           </option>
         ))}
       </select>
-      {error && <p className="text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-red-600">{error}</p>}
       <div className="flex gap-2">
         <button
           type="submit"

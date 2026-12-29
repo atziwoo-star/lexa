@@ -65,6 +65,12 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-background focus:px-4 focus:py-2 focus:text-foreground focus:ring-2 focus:ring-brand-500"
+        >
+          Skip to content
+        </a>
         <SerwistProvider swUrl="/serwist/sw.js">{children}</SerwistProvider>
         <Analytics />
       </body>

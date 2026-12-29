@@ -94,7 +94,7 @@ export default async function AdminPage() {
   ).length;
 
   return (
-    <main className="animate-fade-in-up mx-auto flex w-full max-w-4xl flex-1 flex-col gap-8 p-6">
+    <main id="main-content" className="animate-fade-in-up mx-auto flex w-full max-w-4xl flex-1 flex-col gap-8 p-6">
       <header className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-semibold">Admin dashboard</h1>

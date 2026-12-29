@@ -85,7 +85,7 @@ export function ResetPasswordForm() {
             type="password"
             required
             minLength={8}
-            placeholder="New password"
+            placeholder="New password" aria-label="New password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className="rounded border px-3 py-2 outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
@@ -94,13 +94,13 @@ export function ResetPasswordForm() {
             type="password"
             required
             minLength={8}
-            placeholder="Confirm new password"
+            placeholder="Confirm new password" aria-label="Confirm new password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             className="rounded border px-3 py-2 outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
           />
           {error && (
-            <p className="text-sm text-red-600">
+            <p role="alert" className="text-sm text-red-600">
               {error} — if this link expired, request a new one from the{" "}
               <a href="/forgot-password" className="underline">
                 forgot password

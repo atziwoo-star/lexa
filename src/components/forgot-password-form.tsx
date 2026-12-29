@@ -48,12 +48,12 @@ export function ForgotPasswordForm() {
         <input
           type="email"
           required
-          placeholder="Email"
+          placeholder="Email" aria-label="Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className="rounded border px-3 py-2 outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
         />
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
         <button
           type="submit"
           disabled={loading}

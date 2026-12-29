@@ -53,7 +53,7 @@ export function BuyHoursPanel({ pricePerHourUsd }: { pricePerHourUsd: number }) 
       <p className="w-full text-xs text-neutral-500">
         You&apos;ll see the price in your local currency at checkout.
       </p>
-      {error && <p className="w-full text-sm text-red-600">{error}</p>}
+      {error && <p role="alert" className="w-full text-sm text-red-600">{error}</p>}
     </div>
   );
 }

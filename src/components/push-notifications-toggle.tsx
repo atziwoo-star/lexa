@@ -111,7 +111,7 @@ export function PushNotificationsToggle() {
       <p className="text-sm text-neutral-600">
         Get a reminder before your class starts, and a heads-up before your hours expire.
       </p>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
       {status === "subscribed" ? (
         <button
           onClick={handleDisable}

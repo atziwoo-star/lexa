@@ -157,7 +157,7 @@ export default async function Home() {
         </div>
       </header>
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <section className="relative overflow-hidden">
           <div
             aria-hidden

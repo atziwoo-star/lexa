@@ -78,13 +78,13 @@ export function AcceptInviteForm() {
             type="password"
             required
             minLength={8}
-            placeholder="Password"
+            placeholder="Password" aria-label="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className="rounded border px-3 py-2 outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
           />
           {error && (
-            <p className="text-sm text-red-600">
+            <p role="alert" className="text-sm text-red-600">
               {error} — if this link expired, ask your admin to invite you again.
             </p>
           )}

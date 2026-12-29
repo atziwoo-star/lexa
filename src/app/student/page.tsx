@@ -64,7 +64,7 @@ export default async function StudentPage({
   }));
 
   return (
-    <main className="animate-fade-in-up mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 p-6">
+    <main id="main-content" className="animate-fade-in-up mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 p-6">
       <header className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-semibold">My account</h1>
@@ -82,7 +82,7 @@ export default async function StudentPage({
       </header>
 
       {purchase === "success" && (
-        <p className="rounded border border-green-600 bg-green-50 px-3 py-2 text-sm text-green-800 dark:bg-green-950">
+        <p role="status" className="rounded border border-green-600 bg-green-50 px-3 py-2 text-sm text-green-800 dark:bg-green-950">
           Payment received — your hours have been added below.
         </p>
       )}

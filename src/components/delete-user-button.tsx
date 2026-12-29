@@ -49,7 +49,7 @@ export function DeleteUserButton({
       >
         {loading ? "Deleting..." : "Delete"}
       </button>
-      {error && <p className="text-xs text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-xs text-red-600">{error}</p>}
     </div>
   );
 }
