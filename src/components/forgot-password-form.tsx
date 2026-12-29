@@ -45,14 +45,16 @@ export function ForgotPasswordForm() {
       subtitle="Enter your email and we'll send you a reset link."
     >
       <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-        <input
-          type="email"
-          required
-          placeholder="Email" aria-label="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="rounded border px-3 py-2 outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
-        />
+        <label className="flex flex-col gap-1 text-sm font-medium">
+          <span>Email</span>
+          <input
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="rounded border px-3 py-2 outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
+          />
+        </label>
         {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
         <button
           type="submit"

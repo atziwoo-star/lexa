@@ -155,12 +155,12 @@ export default async function AdminPage() {
             <table className="w-full text-left text-sm">
               <thead className="border-b bg-neutral-50 text-xs text-neutral-600 dark:bg-neutral-900">
                 <tr>
-                  <th className="px-3 py-2 font-medium">Student</th>
-                  <th className="px-3 py-2 font-medium">Hours available</th>
-                  <th className="px-3 py-2 font-medium">Bought this month</th>
-                  <th className="px-3 py-2 font-medium">Total spent</th>
-                  <th className="px-3 py-2 font-medium">Next expiration</th>
-                  <th className="px-3 py-2 font-medium">Actions</th>
+                  <th scope="col" className="px-3 py-2 font-medium">Student</th>
+                  <th scope="col" className="px-3 py-2 font-medium">Hours available</th>
+                  <th scope="col" className="px-3 py-2 font-medium">Bought this month</th>
+                  <th scope="col" className="px-3 py-2 font-medium">Total spent</th>
+                  <th scope="col" className="px-3 py-2 font-medium">Next expiration</th>
+                  <th scope="col" className="px-3 py-2 font-medium">Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -210,10 +210,10 @@ export default async function AdminPage() {
             <table className="w-full text-left text-sm">
               <thead className="border-b bg-neutral-50 text-xs text-neutral-600 dark:bg-neutral-900">
                 <tr>
-                  <th className="px-3 py-2 font-medium">Teacher</th>
-                  <th className="px-3 py-2 font-medium">Languages</th>
-                  <th className="px-3 py-2 font-medium">Timezone</th>
-                  <th className="px-3 py-2 font-medium">Actions</th>
+                  <th scope="col" className="px-3 py-2 font-medium">Teacher</th>
+                  <th scope="col" className="px-3 py-2 font-medium">Languages</th>
+                  <th scope="col" className="px-3 py-2 font-medium">Timezone</th>
+                  <th scope="col" className="px-3 py-2 font-medium">Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -260,9 +260,9 @@ export default async function AdminPage() {
           <table className="w-full text-left text-sm">
             <thead className="border-b bg-neutral-50 text-xs text-neutral-600 dark:bg-neutral-900">
               <tr>
-                <th className="px-3 py-2 font-medium">Admin</th>
-                <th className="px-3 py-2 font-medium">Since</th>
-                <th className="px-3 py-2 font-medium">Actions</th>
+                <th scope="col" className="px-3 py-2 font-medium">Admin</th>
+                <th scope="col" className="px-3 py-2 font-medium">Since</th>
+                <th scope="col" className="px-3 py-2 font-medium">Actions</th>
               </tr>
             </thead>
             <tbody>

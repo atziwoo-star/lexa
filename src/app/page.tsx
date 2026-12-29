@@ -267,6 +267,7 @@ export default async function Home() {
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600 transition-transform group-hover:scale-110 dark:bg-brand-950">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"

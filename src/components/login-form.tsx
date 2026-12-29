@@ -31,22 +31,26 @@ export function LoginForm() {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-      <input
-        type="email"
-        required
-        placeholder="Email" aria-label="Email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        className="rounded border px-3 py-2 outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
-      />
-      <input
-        type="password"
-        required
-        placeholder="Password" aria-label="Password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        className="rounded border px-3 py-2 outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
-      />
+      <label className="flex flex-col gap-1 text-sm font-medium">
+        <span>Email</span>
+        <input
+          type="email"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="rounded border px-3 py-2 outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
+        />
+      </label>
+      <label className="flex flex-col gap-1 text-sm font-medium">
+        <span>Password</span>
+        <input
+          type="password"
+          required
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          className="rounded border px-3 py-2 outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
+        />
+      </label>
       {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
       <a
         href="/forgot-password"

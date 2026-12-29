@@ -20,9 +20,9 @@ export async function AnalyticsSummary() {
         <table className="w-full text-left text-sm">
           <thead className="bg-neutral-50 text-neutral-500">
             <tr>
-              <th className="px-4 py-2 font-medium">Interaction</th>
-              <th className="px-4 py-2 font-medium">Last 7 days</th>
-              <th className="px-4 py-2 font-medium">Last 30 days</th>
+              <th scope="col" className="px-4 py-2 font-medium">Interaction</th>
+              <th scope="col" className="px-4 py-2 font-medium">Last 7 days</th>
+              <th scope="col" className="px-4 py-2 font-medium">Last 30 days</th>
             </tr>
           </thead>
           <tbody>
