@@ -123,7 +123,7 @@ export default async function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <header className="sticky top-0 z-10 border-b border-transparent bg-background/80 backdrop-blur-sm">
+      <header className="sticky top-0 z-10 border-b border-neutral-200 bg-background/80 backdrop-blur-md dark:border-neutral-800">
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-6">
           <LexaWordmark size={28} />
           <nav className="flex items-center gap-4 text-sm">
@@ -169,8 +169,18 @@ export default async function Home() {
             style={{ animationDelay: "-7s" }}
           />
           <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center gap-6 px-6 py-20 text-center">
-            <h1 className="animate-fade-in-up text-4xl font-semibold sm:text-5xl">
-              Learn English, Spanish, or Korean — live.
+            <p
+              className="animate-fade-in-up inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-medium tracking-wide text-brand-700 uppercase dark:border-brand-800 dark:bg-brand-950 dark:text-brand-300"
+            >
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent-500" />
+              Live classes · EN · ES · KO
+            </p>
+            <h1
+              className="animate-fade-in-up text-4xl font-semibold tracking-tight text-balance sm:text-6xl"
+              style={{ animationDelay: "60ms" }}
+            >
+              Learn English, Spanish, or Korean,{" "}
+              <span className="text-accent-600 dark:text-accent-400">live.</span>
             </h1>
             <p
               className="animate-fade-in-up max-w-xl text-lg text-neutral-600"
@@ -316,9 +326,33 @@ export default async function Home() {
         </section>
       </main>
 
-      <footer className="border-t px-6 py-8 text-center text-sm text-neutral-500">
-        © {new Date().getFullYear()} Lexa. Live classes in English, Spanish,
-        and Korean.
+      <footer className="border-t border-neutral-200 px-6 py-10 text-sm text-neutral-500 dark:border-neutral-800">
+        <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-5 sm:flex-row sm:justify-between">
+          <LexaWordmark size={22} />
+          <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <a href="#methodology" className="transition-colors hover:text-foreground hover:underline">
+              Methodology
+            </a>
+            {user ? (
+              <Link href={dashboardPath} className="transition-colors hover:text-foreground hover:underline">
+                Dashboard
+              </Link>
+            ) : (
+              <>
+                <Link href="/login" className="transition-colors hover:text-foreground hover:underline">
+                  Log in
+                </Link>
+                <Link href="/register" className="transition-colors hover:text-foreground hover:underline">
+                  Sign up
+                </Link>
+              </>
+            )}
+          </nav>
+        </div>
+        <p className="mt-6 text-center">
+          © {new Date().getFullYear()} Lexa. Live classes in English, Spanish,
+          and Korean.
+        </p>
       </footer>
     </div>
   );
