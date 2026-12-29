@@ -4,6 +4,14 @@ import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { AuthShell } from "@/components/auth-shell";
 
+// Turns Supabase's PKCE error into an instruction the user can act on.
+function friendlyLinkError(message: string) {
+  if (/code verifier/i.test(message)) {
+    return "This link must be opened in the same browser where you requested the reset. Request a new link from this browser and open it there.";
+  }
+  return message;
+}
+
 export function ResetPasswordForm() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -35,10 +43,25 @@ export function ResetPasswordForm() {
         return;
       }
 
-      const code = new URLSearchParams(window.location.search).get("code");
+      // Preferred: a one-time token in the link. It works in any browser, because
+      // it does not need the PKCE verifier stored where the reset was requested.
+      const query = new URLSearchParams(window.location.search);
+      const tokenHash = query.get("token_hash");
+      if (tokenHash && query.get("type") === "recovery") {
+        const { error } = await supabase.auth.verifyOtp({
+          token_hash: tokenHash,
+          type: "recovery",
+        });
+        if (error) setError(friendlyLinkError(error.message));
+        setReady(true);
+        return;
+      }
+
+      // PKCE link: needs the verifier cookie from the browser that requested the reset.
+      const code = query.get("code");
       if (code) {
         const { error } = await supabase.auth.exchangeCodeForSession(code);
-        if (error) setError(error.message);
+        if (error) setError(friendlyLinkError(error.message));
         setReady(true);
         return;
       }
