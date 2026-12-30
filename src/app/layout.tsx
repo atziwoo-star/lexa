@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SerwistProvider } from "@serwist/turbopack/react";
 import { Analytics } from "@vercel/analytics/next";
-import { themeInitScript } from "@/components/theme-toggle";
+import { themeInitScript } from "@/lib/theme";
+import { I18nProvider } from "@/components/i18n-provider";
+import { getT } from "@/lib/i18n/server";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -55,14 +57,16 @@ export const viewport = {
   themeColor: "#1d5c5a",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { locale, t } = await getT();
+
   return (
     <html
-      lang="en"
+      lang={locale}
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
@@ -72,9 +76,11 @@ export default function RootLayout({
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-background focus:px-4 focus:py-2 focus:text-foreground focus:ring-2 focus:ring-brand-500"
         >
-          Skip to content
+          {t("common.skipToContent")}
         </a>
-        <SerwistProvider swUrl="/serwist/sw.js">{children}</SerwistProvider>
+        <I18nProvider locale={locale}>
+          <SerwistProvider swUrl="/serwist/sw.js">{children}</SerwistProvider>
+        </I18nProvider>
         <Analytics />
       </body>
     </html>

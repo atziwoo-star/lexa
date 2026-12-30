@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useT } from "@/components/i18n-provider";
+import { idiomaLabel } from "@/lib/i18n/translate";
 import { idiomaLabels } from "@/lib/labels";
 
 const idiomaOptions = Object.keys(idiomaLabels) as (keyof typeof idiomaLabels)[];
@@ -13,6 +15,7 @@ const browserTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 export function PromoteStudentButton({ userId }: { userId: string }) {
   const router = useRouter();
+  const { t } = useT();
   const [open, setOpen] = useState(false);
   const [idiomas, setIdiomas] = useState<string[]>([]);
   const [zonaHoraria, setZonaHoraria] = useState(browserTimezone);
@@ -58,7 +61,7 @@ export function PromoteStudentButton({ userId }: { userId: string }) {
     setLoading(false);
 
     if (!res.ok) {
-      setError(data.error ?? "Failed to promote");
+      setError(data.error ?? t("admin.promoteFailed"));
       return;
     }
 
@@ -73,7 +76,7 @@ export function PromoteStudentButton({ userId }: { userId: string }) {
         onClick={() => setOpen(true)}
         className="text-xs text-brand-600 underline transition-colors hover:text-brand-700 dark:hover:text-brand-300"
       >
-        Promote to teacher
+        {t("admin.promote")}
       </button>
     );
   }
@@ -86,7 +89,8 @@ export function PromoteStudentButton({ userId }: { userId: string }) {
       }}
       className="flex flex-col gap-2 text-xs"
     >
-      <div className="flex flex-wrap gap-2">
+      <fieldset className="flex flex-wrap gap-2">
+        <legend className="sr-only">{t("common.language")}</legend>
         {idiomaOptions.map((idioma, i) => (
           <label key={idioma} className="flex items-center gap-1">
             <input
@@ -95,11 +99,15 @@ export function PromoteStudentButton({ userId }: { userId: string }) {
               checked={idiomas.includes(idioma)}
               onChange={() => toggleIdioma(idioma)}
             />
-            {idiomaLabels[idioma]}
+            {idiomaLabel(t, idioma)}
           </label>
         ))}
-      </div>
+      </fieldset>
+      <label className="sr-only" htmlFor={`promote-tz-${userId}`}>
+        {t("common.timezone")}
+      </label>
       <select
+        id={`promote-tz-${userId}`}
         value={zonaHoraria}
         onChange={(e) => setZonaHoraria(e.target.value)}
         className="rounded border px-2 py-1 outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
@@ -117,14 +125,14 @@ export function PromoteStudentButton({ userId }: { userId: string }) {
           disabled={loading || idiomas.length === 0}
           className="rounded bg-brand-600 px-2 py-1 text-white transition-all hover:scale-105 hover:bg-brand-700 active:scale-95 disabled:opacity-50 disabled:hover:scale-100"
         >
-          {loading ? "Saving..." : "Confirm"}
+          {loading ? t("common.saving") : t("common.save")}
         </button>
         <button
           type="button"
           onClick={closeEditor}
           className="underline transition-colors hover:text-neutral-600"
         >
-          Cancel
+          {t("common.cancel")}
         </button>
       </div>
     </form>

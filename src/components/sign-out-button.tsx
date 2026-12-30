@@ -1,8 +1,10 @@
 "use client";
 
+import { useT } from "@/components/i18n-provider";
 import { createClient } from "@/lib/supabase/client";
 
 export function SignOutButton() {
+  const { t } = useT();
   return (
     <button
       className="text-sm text-neutral-600 underline transition-colors hover:text-foreground"
@@ -12,7 +14,7 @@ export function SignOutButton() {
         window.location.href = "/login";
       }}
     >
-      Sign out
+      {t("common.signOut")}
     </button>
   );
 }

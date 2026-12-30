@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { DateTime } from "luxon";
-import { idiomaLabels } from "@/lib/labels";
+import { useT } from "@/components/i18n-provider";
+import { idiomaLabel } from "@/lib/i18n/translate";
 import { isClassJoinable } from "@/lib/class-join-window";
 
 export type BookingForClient = {
@@ -23,6 +24,7 @@ export function BookingsList({
   initialBookings: BookingForClient[];
 }) {
   const router = useRouter();
+  const { t, locale } = useT();
   const [bookings, setBookings] = useState(initialBookings);
   const [cancellingId, setCancellingId] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -36,15 +38,15 @@ export function BookingsList({
     setCancellingId(null);
 
     if (!res.ok) {
-      setMessage(data.error ?? "Could not cancel this booking");
+      setMessage(data.error ?? t("bookings.cancelFailed"));
       return;
     }
 
     setBookings((prev) => prev.filter((b) => b.id !== id));
     setMessage(
       data.refunded
-        ? "Class cancelled — your hour was refunded."
-        : "Class cancelled. Since it was within 24h of the class, the hour was not refunded.",
+        ? t("bookings.cancelledRefunded")
+        : t("bookings.cancelledNoRefund"),
     );
     router.refresh();
   }
@@ -54,11 +56,11 @@ export function BookingsList({
       {message && <p className="text-sm text-brand-700">{message}</p>}
 
       {bookings.length === 0 ? (
-        <p className="text-sm text-neutral-600">No upcoming classes.</p>
+        <p className="text-sm text-neutral-600">{t("bookings.none")}</p>
       ) : (
         bookings.map((booking) => {
-          const start = DateTime.fromISO(booking.inicioUtc).toLocal();
-          const end = DateTime.fromISO(booking.finUtc).toLocal();
+          const start = DateTime.fromISO(booking.inicioUtc).toLocal().setLocale(locale);
+          const end = DateTime.fromISO(booking.finUtc).toLocal().setLocale(locale);
           const joinable = isClassJoinable(booking.inicioUtc, booking.finUtc);
 
           return (
@@ -68,11 +70,11 @@ export function BookingsList({
             >
               <div>
                 <p className="text-sm font-medium">
-                  {idiomaLabels[booking.idioma]} — {start.toFormat("EEE dd LLL, HH:mm")}–
+                  {idiomaLabel(t, booking.idioma)} — {start.toFormat("EEE dd LLL, HH:mm")}–
                   {end.toFormat("HH:mm")}
                 </p>
                 <p className="text-xs text-neutral-600">
-                  with {booking.teacherName}
+                  {t("bookings.with", { name: booking.teacherName })}
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -83,7 +85,7 @@ export function BookingsList({
                     rel="noopener noreferrer"
                     className="rounded bg-brand-600 px-3 py-1.5 text-sm text-white transition-all hover:scale-[1.03] hover:bg-brand-700 hover:shadow-md active:scale-95"
                   >
-                    Join class<span className="sr-only"> (opens in a new tab)</span>
+                    {t("bookings.join")}<span className="sr-only"> {t("common.opensNewTab")}</span>
                   </Link>
                 )}
                 <button
@@ -91,7 +93,7 @@ export function BookingsList({
                   disabled={cancellingId === booking.id}
                   className="rounded border px-3 py-1.5 text-sm transition-all hover:scale-[1.03] hover:bg-neutral-50 active:scale-95 disabled:opacity-50 disabled:hover:scale-100 dark:hover:bg-neutral-900"
                 >
-                  {cancellingId === booking.id ? "Cancelling..." : "Cancel"}
+                  {cancellingId === booking.id ? t("bookings.cancelling") : t("common.cancel")}
                 </button>
               </div>
             </div>

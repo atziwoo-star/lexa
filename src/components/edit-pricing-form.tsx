@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useT } from "@/components/i18n-provider";
 
 export function EditPricingForm({ precioPorHoraUsd }: { precioPorHoraUsd: number }) {
   const router = useRouter();
+  const { t } = useT();
   const [editing, setEditing] = useState(false);
   const [value, setValue] = useState(String(precioPorHoraUsd));
   const [loading, setLoading] = useState(false);
@@ -24,7 +26,7 @@ export function EditPricingForm({ precioPorHoraUsd }: { precioPorHoraUsd: number
     setLoading(false);
 
     if (!res.ok) {
-      setError(data.error ?? "Failed to save");
+      setError(data.error ?? t("admin.saveFailed"));
       return;
     }
 
@@ -36,13 +38,13 @@ export function EditPricingForm({ precioPorHoraUsd }: { precioPorHoraUsd: number
     return (
       <div className="flex items-center gap-3">
         <p className="text-sm text-neutral-600">
-          Current price: <span className="font-medium text-foreground">${precioPorHoraUsd}/hour</span>
+          {t("admin.currentPrice", { price: `$${precioPorHoraUsd}` })}
         </p>
         <button
           onClick={() => setEditing(true)}
           className="text-xs text-brand-600 underline transition-colors hover:text-brand-700 dark:hover:text-brand-300"
         >
-          Edit
+          {t("common.edit")}
         </button>
       </div>
     );
@@ -56,17 +58,18 @@ export function EditPricingForm({ precioPorHoraUsd }: { precioPorHoraUsd: number
         step="0.01"
         min="0.01"
         required
+        aria-label={t("admin.priceInput")}
         value={value}
         onChange={(e) => setValue(e.target.value)}
         className="w-24 rounded border px-2 py-1 text-sm outline-none transition-colors focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30"
       />
-      <span className="text-sm text-neutral-600">/hour</span>
+      <span className="text-sm text-neutral-600">{t("admin.perHour")}</span>
       <button
         type="submit"
         disabled={loading}
         className="rounded bg-brand-600 px-2 py-1 text-xs text-white transition-all hover:scale-105 hover:bg-brand-700 active:scale-95 disabled:opacity-50 disabled:hover:scale-100"
       >
-        {loading ? "Saving..." : "Save"}
+        {loading ? t("common.saving") : t("common.save")}
       </button>
       <button
         type="button"
@@ -77,7 +80,7 @@ export function EditPricingForm({ precioPorHoraUsd }: { precioPorHoraUsd: number
         }}
         className="text-xs underline transition-colors hover:text-neutral-600"
       >
-        Cancel
+        {t("common.cancel")}
       </button>
       {error && <p role="alert" className="text-xs text-red-600">{error}</p>}
     </form>

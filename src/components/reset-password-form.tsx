@@ -1,18 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
 import { AuthShell } from "@/components/auth-shell";
+import { useT } from "@/components/i18n-provider";
+import type { Translator } from "@/lib/i18n/translate";
+import { createClient } from "@/lib/supabase/client";
 
 // Turns Supabase's PKCE error into an instruction the user can act on.
-function friendlyLinkError(message: string) {
+function friendlyLinkError(message: string, t: Translator) {
   if (/code verifier/i.test(message)) {
-    return "This link must be opened in the same browser where you requested the reset. Request a new link from this browser and open it there.";
+    return t("auth.verifierError");
   }
   return message;
 }
 
 export function ResetPasswordForm() {
+  const { t } = useT();
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -52,7 +55,7 @@ export function ResetPasswordForm() {
           token_hash: tokenHash,
           type: "recovery",
         });
-        if (error) setError(friendlyLinkError(error.message));
+        if (error) setError(friendlyLinkError(error.message, t));
         setReady(true);
         return;
       }
@@ -61,22 +64,22 @@ export function ResetPasswordForm() {
       const code = query.get("code");
       if (code) {
         const { error } = await supabase.auth.exchangeCodeForSession(code);
-        if (error) setError(friendlyLinkError(error.message));
+        if (error) setError(friendlyLinkError(error.message, t));
         setReady(true);
         return;
       }
 
-      setError("This link is invalid or has expired.");
+      setError(t("auth.linkInvalid"));
       setReady(true);
     }
 
     establishSession();
-  }, []);
+  }, [t]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (password !== confirmPassword) {
-      setError("Passwords don't match.");
+      setError(t("auth.passwordsDontMatch"));
       return;
     }
 
@@ -95,17 +98,17 @@ export function ResetPasswordForm() {
     window.location.href = "/";
   }
 
+  // The hint has a {link} slot where the "forgot password" link goes.
+  const [hintBefore, hintAfter = ""] = t("auth.expiredHint").split("{link}");
+
   return (
-    <AuthShell
-      title="Reset your password"
-      subtitle="Choose a new password for your account."
-    >
+    <AuthShell title={t("auth.resetTitle")} subtitle={t("auth.resetSubtitle")}>
       {!ready ? (
-        <p className="text-sm text-neutral-600">Verifying your link...</p>
+        <p className="text-sm text-neutral-600">{t("auth.verifyingLink")}</p>
       ) : (
         <form onSubmit={handleSubmit} className="flex flex-col gap-3">
           <label className="flex flex-col gap-1 text-sm font-medium">
-            <span>New password</span>
+            <span>{t("auth.newPassword")}</span>
             <input
               autoComplete="new-password"
               type="password"
@@ -117,7 +120,7 @@ export function ResetPasswordForm() {
             />
           </label>
           <label className="flex flex-col gap-1 text-sm font-medium">
-            <span>Confirm new password</span>
+            <span>{t("auth.confirmNewPassword")}</span>
             <input
               autoComplete="new-password"
               type="password"
@@ -130,11 +133,11 @@ export function ResetPasswordForm() {
           </label>
           {error && (
             <p role="alert" className="text-sm text-red-600">
-              {error} — if this link expired, request a new one from the{" "}
+              {error} — {hintBefore}
               <a href="/forgot-password" className="underline">
-                forgot password
-              </a>{" "}
-              page.
+                {t("auth.forgotLink")}
+              </a>
+              {hintAfter}
             </p>
           )}
           <button
@@ -142,7 +145,7 @@ export function ResetPasswordForm() {
             disabled={loading}
             className="rounded bg-brand-600 px-3 py-2 text-white transition-all hover:scale-[1.02] hover:bg-brand-700 hover:shadow-md active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:shadow-none"
           >
-            {loading ? "Saving..." : "Save new password"}
+            {loading ? t("common.saving") : t("auth.saveNewPassword")}
           </button>
         </form>
       )}

@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { createClient } from "@/lib/supabase/client";
 import { AuthShell } from "@/components/auth-shell";
+import { useT } from "@/components/i18n-provider";
+import { createClient } from "@/lib/supabase/client";
 
 export function RegisterForm() {
+  const { t } = useT();
   const [nombre, setNombre] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -35,19 +37,19 @@ export function RegisterForm() {
 
   if (done) {
     return (
-      <AuthShell title="Check your email">
+      <AuthShell title={t("auth.checkEmailTitle")}>
         <p className="text-sm text-neutral-600">
-          We sent a confirmation link to <span className="font-medium">{email}</span> — click it to activate your account.
+          {t("auth.registerSent", { email })}
         </p>
       </AuthShell>
     );
   }
 
   return (
-    <AuthShell title="Create an account">
+    <AuthShell title={t("auth.registerTitle")}>
       <form onSubmit={handleSubmit} className="flex flex-col gap-3">
         <label className="flex flex-col gap-1 text-sm font-medium">
-          <span>Name</span>
+          <span>{t("common.name")}</span>
           <input
             autoComplete="name"
             type="text"
@@ -58,7 +60,7 @@ export function RegisterForm() {
           />
         </label>
         <label className="flex flex-col gap-1 text-sm font-medium">
-          <span>Email</span>
+          <span>{t("common.email")}</span>
           <input
             autoComplete="email"
             type="email"
@@ -69,7 +71,7 @@ export function RegisterForm() {
           />
         </label>
         <label className="flex flex-col gap-1 text-sm font-medium">
-          <span>Password</span>
+          <span>{t("common.password")}</span>
           <input
             autoComplete="new-password"
             type="password"
@@ -86,7 +88,7 @@ export function RegisterForm() {
           disabled={loading}
           className="rounded bg-brand-600 px-3 py-2 text-white transition-all hover:scale-[1.02] hover:bg-brand-700 hover:shadow-md active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:shadow-none"
         >
-          {loading ? "Creating..." : "Create account"}
+          {loading ? t("auth.creating") : t("auth.createAccount")}
         </button>
       </form>
     </AuthShell>

@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { useT } from "@/components/i18n-provider";
 import { createClient } from "@/lib/supabase/client";
 
 export function ChangePasswordForm({ email }: { email: string }) {
+  const { t } = useT();
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -17,7 +19,7 @@ export function ChangePasswordForm({ email }: { email: string }) {
     setSuccess(false);
 
     if (newPassword !== confirmPassword) {
-      setError("New passwords don't match.");
+      setError(t("settings.newPasswordsDontMatch"));
       return;
     }
 
@@ -33,7 +35,7 @@ export function ChangePasswordForm({ email }: { email: string }) {
     });
     if (signInError) {
       setLoading(false);
-      setError("Current password is incorrect.");
+      setError(t("settings.currentIncorrect"));
       return;
     }
 
@@ -56,7 +58,7 @@ export function ChangePasswordForm({ email }: { email: string }) {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-3">
       <label className="flex flex-col gap-1 text-sm font-medium">
-        <span>Current password</span>
+        <span>{t("settings.currentPassword")}</span>
         <input
           autoComplete="current-password"
           type="password"
@@ -67,7 +69,7 @@ export function ChangePasswordForm({ email }: { email: string }) {
         />
       </label>
       <label className="flex flex-col gap-1 text-sm font-medium">
-        <span>New password</span>
+        <span>{t("auth.newPassword")}</span>
         <input
           autoComplete="new-password"
           type="password"
@@ -79,7 +81,7 @@ export function ChangePasswordForm({ email }: { email: string }) {
         />
       </label>
       <label className="flex flex-col gap-1 text-sm font-medium">
-        <span>Confirm new password</span>
+        <span>{t("auth.confirmNewPassword")}</span>
         <input
           autoComplete="new-password"
           type="password"
@@ -93,7 +95,7 @@ export function ChangePasswordForm({ email }: { email: string }) {
       {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
       {success && (
         <p role="status" className="text-sm text-green-700 dark:text-green-500">
-          Password updated.
+          {t("settings.passwordUpdated")}
         </p>
       )}
       <button
@@ -101,7 +103,7 @@ export function ChangePasswordForm({ email }: { email: string }) {
         disabled={loading}
         className="self-start rounded bg-brand-600 px-3 py-2 text-white transition-all hover:scale-[1.02] hover:bg-brand-700 hover:shadow-md active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:shadow-none"
       >
-        {loading ? "Saving..." : "Update password"}
+        {loading ? t("common.saving") : t("settings.updatePassword")}
       </button>
     </form>
   );

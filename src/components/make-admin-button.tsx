@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useT } from "@/components/i18n-provider";
 
 export function MakeAdminButton({
   userId,
@@ -11,15 +12,12 @@ export function MakeAdminButton({
   nombre: string;
 }) {
   const router = useRouter();
+  const { t } = useT();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function handleClick() {
-    if (
-      !window.confirm(
-        `Make ${nombre} an admin? They'll get full access to this dashboard and will no longer appear as a student.`,
-      )
-    ) {
+    if (!window.confirm(t("admin.makeAdminConfirm", { name: nombre }))) {
       return;
     }
 
@@ -35,7 +33,7 @@ export function MakeAdminButton({
     if (!res.ok) {
       const data = await res.json().catch(() => ({}));
       setLoading(false);
-      setError(data.error ?? "Failed to make admin");
+      setError(data.error ?? t("admin.makeAdminFailed"));
       return;
     }
 
@@ -49,7 +47,7 @@ export function MakeAdminButton({
         disabled={loading}
         className="text-xs text-brand-600 underline transition-colors hover:text-brand-700 dark:hover:text-brand-300 disabled:opacity-50"
       >
-        {loading ? "Saving..." : "Make admin"}
+        {loading ? t("common.saving") : t("admin.makeAdmin")}
       </button>
       {error && <p role="alert" className="text-xs text-red-600">{error}</p>}
     </div>

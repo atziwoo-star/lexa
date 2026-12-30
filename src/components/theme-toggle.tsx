@@ -1,8 +1,8 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-
-export const THEME_STORAGE_KEY = "lexa-theme";
+import { useT } from "@/components/i18n-provider";
+import { THEME_STORAGE_KEY } from "@/lib/theme";
 
 // The theme lives in the <html> class list. These helpers let React read it
 // and re-render every toggle when it changes.
@@ -27,11 +27,8 @@ function setDark(next: boolean) {
   listeners.forEach((notify) => notify());
 }
 
-// Runs before first paint (see layout.tsx) so the saved or system theme applies
-// without a flash. Kept as a string because it has to run before React hydrates.
-export const themeInitScript = `(function(){try{var s=localStorage.getItem("${THEME_STORAGE_KEY}");var d=s?s==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;if(d)document.documentElement.classList.add("dark");}catch(e){}})();`;
-
 export function ThemeToggle({ className = "" }: { className?: string }) {
+  const { t } = useT();
   // null on the server (it cannot know the user's theme); the real value is read after hydration.
   const dark = useSyncExternalStore<boolean | null>(
     subscribe,
@@ -43,7 +40,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     setDark(!isDark());
   }
 
-  const label = dark ? "Switch to light mode" : "Switch to dark mode";
+  const label = dark ? t("common.themeToLight") : t("common.themeToDark");
 
   return (
     <button

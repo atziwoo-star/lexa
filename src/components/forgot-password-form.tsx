@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { createClient } from "@/lib/supabase/client";
 import { AuthShell } from "@/components/auth-shell";
+import { useT } from "@/components/i18n-provider";
+import { createClient } from "@/lib/supabase/client";
 
 export function ForgotPasswordForm() {
+  const { t } = useT();
   const [email, setEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -31,9 +33,9 @@ export function ForgotPasswordForm() {
 
   if (sent) {
     return (
-      <AuthShell title="Check your email">
+      <AuthShell title={t("auth.checkEmailTitle")}>
         <p className="text-sm text-neutral-600">
-          If an account exists for <span className="font-medium">{email}</span>, we sent a link to reset your password.
+          {t("auth.resetSent", { email })}
         </p>
       </AuthShell>
     );
@@ -41,12 +43,12 @@ export function ForgotPasswordForm() {
 
   return (
     <AuthShell
-      title="Forgot your password?"
-      subtitle="Enter your email and we'll send you a reset link."
+      title={t("auth.forgotTitle")}
+      subtitle={t("auth.forgotSubtitle")}
     >
       <form onSubmit={handleSubmit} className="flex flex-col gap-3">
         <label className="flex flex-col gap-1 text-sm font-medium">
-          <span>Email</span>
+          <span>{t("common.email")}</span>
           <input
             autoComplete="email"
             type="email"
@@ -62,7 +64,7 @@ export function ForgotPasswordForm() {
           disabled={loading}
           className="rounded bg-brand-600 px-3 py-2 text-white transition-all hover:scale-[1.02] hover:bg-brand-700 hover:shadow-md active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:shadow-none"
         >
-          {loading ? "Sending..." : "Send reset link"}
+          {loading ? t("common.sending") : t("auth.sendResetLink")}
         </button>
       </form>
     </AuthShell>

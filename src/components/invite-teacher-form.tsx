@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useT } from "@/components/i18n-provider";
+import { idiomaLabel } from "@/lib/i18n/translate";
 import { idiomaLabels } from "@/lib/labels";
 
 const idiomaOptions = Object.keys(idiomaLabels) as (keyof typeof idiomaLabels)[];
@@ -13,6 +15,7 @@ const browserTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 export function InviteTeacherForm() {
   const router = useRouter();
+  const { t } = useT();
   const [nombre, setNombre] = useState("");
   const [email, setEmail] = useState("");
   const [idiomas, setIdiomas] = useState<string[]>([]);
@@ -42,11 +45,11 @@ export function InviteTeacherForm() {
     setLoading(false);
 
     if (!res.ok) {
-      setError(data.error ?? "Failed to send invite");
+      setError(data.error ?? t("admin.inviteFailed"));
       return;
     }
 
-    setMessage(`Invite sent to ${email}.`);
+    setMessage(t("admin.inviteSent", { email }));
     setNombre("");
     setEmail("");
     setIdiomas([]);
@@ -60,7 +63,7 @@ export function InviteTeacherForm() {
     >
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="flex flex-col gap-1 text-sm font-medium">
-          <span>Name</span>
+          <span>{t("common.name")}</span>
           <input
             autoComplete="off"
             type="text"
@@ -71,7 +74,7 @@ export function InviteTeacherForm() {
           />
         </label>
         <label className="flex flex-col gap-1 text-sm font-medium">
-          <span>Email</span>
+          <span>{t("common.email")}</span>
           <input
             autoComplete="off"
             type="email"
@@ -83,7 +86,8 @@ export function InviteTeacherForm() {
         </label>
       </div>
 
-      <div className="flex flex-wrap gap-3 text-sm">
+      <fieldset className="flex flex-wrap gap-3 text-sm">
+        <legend className="sr-only">{t("common.language")}</legend>
         {idiomaOptions.map((idioma) => (
           <label key={idioma} className="flex items-center gap-1.5">
             <input
@@ -91,12 +95,16 @@ export function InviteTeacherForm() {
               checked={idiomas.includes(idioma)}
               onChange={() => toggleIdioma(idioma)}
             />
-            {idiomaLabels[idioma]}
+            {idiomaLabel(t, idioma)}
           </label>
         ))}
-      </div>
+      </fieldset>
 
+      <label className="sr-only" htmlFor="invite-timezone">
+        {t("common.timezone")}
+      </label>
       <select
+        id="invite-timezone"
         value={zonaHoraria}
         onChange={(e) => setZonaHoraria(e.target.value)}
         className="rounded border px-3 py-2 text-sm"
@@ -116,7 +124,7 @@ export function InviteTeacherForm() {
         disabled={loading || idiomas.length === 0}
         className="self-start rounded bg-brand-600 px-3 py-1.5 text-sm text-white transition-all hover:scale-[1.03] hover:bg-brand-700 hover:shadow-md active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:shadow-none"
       >
-        {loading ? "Sending..." : "Send invite"}
+        {loading ? t("common.sending") : t("admin.sendInvite")}
       </button>
     </form>
   );

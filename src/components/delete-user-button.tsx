@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useT } from "@/components/i18n-provider";
 
 export function DeleteUserButton({
   userId,
@@ -11,15 +12,12 @@ export function DeleteUserButton({
   nombre: string;
 }) {
   const router = useRouter();
+  const { t } = useT();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function handleDelete() {
-    if (
-      !window.confirm(
-        `Delete ${nombre}? This permanently removes their account, bookings, hour packages, and payment history. This can't be undone.`,
-      )
-    ) {
+    if (!window.confirm(t("admin.deleteConfirm", { name: nombre }))) {
       return;
     }
 
@@ -33,7 +31,7 @@ export function DeleteUserButton({
     if (!res.ok) {
       const data = await res.json().catch(() => ({}));
       setLoading(false);
-      setError(data.error ?? "Failed to delete");
+      setError(data.error ?? t("admin.deleteFailed"));
       return;
     }
 
@@ -47,7 +45,7 @@ export function DeleteUserButton({
         disabled={loading}
         className="text-xs text-red-600 underline transition-colors hover:text-red-500 disabled:opacity-50"
       >
-        {loading ? "Deleting..." : "Delete"}
+        {loading ? t("common.deleting") : t("common.delete")}
       </button>
       {error && <p role="alert" className="text-xs text-red-600">{error}</p>}
     </div>

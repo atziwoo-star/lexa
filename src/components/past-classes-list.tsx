@@ -1,5 +1,8 @@
+"use client";
+
 import { DateTime } from "luxon";
-import { idiomaLabels } from "@/lib/labels";
+import { useT } from "@/components/i18n-provider";
+import { idiomaLabel } from "@/lib/i18n/translate";
 
 export type PastClassForClient = {
   id: string;
@@ -11,14 +14,16 @@ export type PastClassForClient = {
 };
 
 export function PastClassesList({ classes }: { classes: PastClassForClient[] }) {
+  const { t, locale } = useT();
+
   if (classes.length === 0) {
-    return <p className="text-sm text-neutral-600">No past classes yet.</p>;
+    return <p className="text-sm text-neutral-600">{t("past.none")}</p>;
   }
 
   return (
     <div className="flex flex-col gap-3">
       {classes.map((c) => {
-        const start = DateTime.fromISO(c.inicioUtc).toLocal();
+        const start = DateTime.fromISO(c.inicioUtc).toLocal().setLocale(locale);
 
         return (
           <div
@@ -27,7 +32,7 @@ export function PastClassesList({ classes }: { classes: PastClassForClient[] }) 
           >
             <div>
               <p className="text-sm font-medium">
-                {idiomaLabels[c.idioma]} — {start.toFormat("EEE dd LLL, HH:mm")}
+                {idiomaLabel(t, c.idioma)} — {start.toFormat("EEE dd LLL, HH:mm")}
               </p>
               <p className="text-xs text-neutral-600">{c.withLabel}</p>
             </div>
@@ -38,14 +43,14 @@ export function PastClassesList({ classes }: { classes: PastClassForClient[] }) 
                 rel="noopener noreferrer"
                 className="rounded bg-brand-600 px-3 py-1.5 text-sm text-white transition-all hover:scale-[1.03] hover:bg-brand-700 hover:shadow-md active:scale-95"
               >
-                Watch recording<span className="sr-only"> (opens in a new tab)</span>
+                {t("past.watch")}<span className="sr-only"> {t("common.opensNewTab")}</span>
               </a>
             )}
             {c.grabacionEstado === "PROCESANDO" && (
-              <span className="text-xs text-neutral-600">Recording processing…</span>
+              <span className="text-xs text-neutral-600">{t("past.processing")}</span>
             )}
             {c.grabacionEstado === "ELIMINADA" && (
-              <span className="text-xs text-neutral-600">Recording expired</span>
+              <span className="text-xs text-neutral-600">{t("past.expired")}</span>
             )}
           </div>
         );

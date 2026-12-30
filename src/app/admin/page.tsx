@@ -5,7 +5,9 @@ import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { SignOutButton } from "@/components/sign-out-button";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { idiomaLabels } from "@/lib/labels";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { idiomaLabel } from "@/lib/i18n/translate";
+import { getT } from "@/lib/i18n/server";
 import { InviteTeacherForm } from "@/components/invite-teacher-form";
 import { PromoteStudentButton } from "@/components/promote-student-button";
 import { DeleteUserButton } from "@/components/delete-user-button";
@@ -15,8 +17,8 @@ import { InviteAdminForm } from "@/components/invite-admin-form";
 import { MakeAdminButton } from "@/components/make-admin-button";
 import { AnalyticsSummary } from "@/components/analytics-summary";
 
-function formatUsd(amount: number) {
-  return amount.toLocaleString("en-US", {
+function formatUsd(amount: number, locale: string) {
+  return amount.toLocaleString(locale, {
     style: "currency",
     currency: "USD",
   });
@@ -26,6 +28,7 @@ export default async function AdminPage() {
   const user = await getCurrentUser();
   if (!user || user.rol !== "ADMIN") redirect("/login");
 
+  const { t, locale } = await getT();
   const monthStart = DateTime.now().startOf("month").toJSDate();
   const now = new Date();
 
@@ -98,7 +101,7 @@ export default async function AdminPage() {
     <main id="main-content" className="animate-fade-in-up mx-auto flex w-full max-w-4xl flex-1 flex-col gap-8 p-6">
       <header className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-semibold">Admin dashboard</h1>
+          <h1 className="text-xl font-semibold">{t("admin.title")}</h1>
           <p className="text-sm text-neutral-600">{user.nombre}</p>
         </div>
         <div className="flex items-center gap-4">
@@ -106,8 +109,9 @@ export default async function AdminPage() {
             href="/settings"
             className="text-sm text-neutral-600 underline transition-colors hover:text-foreground"
           >
-            Settings
+            {t("common.settings")}
           </Link>
+          <LanguageSwitcher />
           <ThemeToggle />
           <SignOutButton />
         </div>
@@ -115,54 +119,54 @@ export default async function AdminPage() {
 
       <section className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <div className="rounded border px-4 py-3 transition-all hover:-translate-y-0.5 hover:shadow-md">
-          <p className="text-xs text-neutral-600">Students</p>
+          <p className="text-xs text-neutral-600">{t("admin.statStudents")}</p>
           <p className="text-2xl font-semibold">{students.length}</p>
-          <p className="text-xs text-neutral-500">{activeStudentCount} with hours</p>
+          <p className="text-xs text-neutral-500">{t("admin.statWithHours", { count: activeStudentCount })}</p>
         </div>
         <div className="rounded border px-4 py-3 transition-all hover:-translate-y-0.5 hover:shadow-md">
-          <p className="text-xs text-neutral-600">Teachers</p>
+          <p className="text-xs text-neutral-600">{t("admin.statTeachers")}</p>
           <p className="text-2xl font-semibold">{teachers.length}</p>
         </div>
         <div className="rounded border px-4 py-3 transition-all hover:-translate-y-0.5 hover:shadow-md">
-          <p className="text-xs text-neutral-600">Hours sold this month</p>
+          <p className="text-xs text-neutral-600">{t("admin.statHoursMonth")}</p>
           <p className="text-2xl font-semibold">{hoursSoldThisMonth}</p>
         </div>
         <div className="rounded border px-4 py-3 transition-all hover:-translate-y-0.5 hover:shadow-md">
-          <p className="text-xs text-neutral-600">Revenue this month</p>
+          <p className="text-xs text-neutral-600">{t("admin.statRevenueMonth")}</p>
           <p className="text-2xl font-semibold">
-            {formatUsd(revenueThisMonthUsd)}
+            {formatUsd(revenueThisMonthUsd, locale)}
           </p>
           <p className="text-xs text-neutral-500">
-            {formatUsd(totalRevenueUsd)} all-time
+            {t("admin.allTime", { amount: formatUsd(totalRevenueUsd, locale) })}
           </p>
         </div>
       </section>
 
       <section>
-        <h2 className="mb-3 text-lg font-semibold">Activity</h2>
+        <h2 className="mb-3 text-lg font-semibold">{t("admin.activity")}</h2>
         <AnalyticsSummary />
       </section>
 
       <section>
-        <h2 className="mb-3 text-lg font-semibold">Pricing</h2>
+        <h2 className="mb-3 text-lg font-semibold">{t("admin.pricing")}</h2>
         <EditPricingForm precioPorHoraUsd={Number(settings.precioPorHoraUsd)} />
       </section>
 
       <section>
-        <h2 className="mb-3 text-lg font-semibold">Students</h2>
+        <h2 className="mb-3 text-lg font-semibold">{t("admin.studentsTitle")}</h2>
         {studentRows.length === 0 ? (
-          <p className="text-sm text-neutral-600">No students registered yet.</p>
+          <p className="text-sm text-neutral-600">{t("admin.noStudents")}</p>
         ) : (
           <div className="overflow-x-auto rounded border">
             <table className="w-full text-left text-sm">
               <thead className="border-b bg-neutral-50 text-xs text-neutral-600 dark:bg-neutral-900">
                 <tr>
-                  <th scope="col" className="px-3 py-2 font-medium">Student</th>
-                  <th scope="col" className="px-3 py-2 font-medium">Hours available</th>
-                  <th scope="col" className="px-3 py-2 font-medium">Bought this month</th>
-                  <th scope="col" className="px-3 py-2 font-medium">Total spent</th>
-                  <th scope="col" className="px-3 py-2 font-medium">Next expiration</th>
-                  <th scope="col" className="px-3 py-2 font-medium">Actions</th>
+                  <th scope="col" className="px-3 py-2 font-medium">{t("admin.colStudent")}</th>
+                  <th scope="col" className="px-3 py-2 font-medium">{t("admin.colHoursAvailable")}</th>
+                  <th scope="col" className="px-3 py-2 font-medium">{t("admin.colBoughtMonth")}</th>
+                  <th scope="col" className="px-3 py-2 font-medium">{t("admin.colSpent")}</th>
+                  <th scope="col" className="px-3 py-2 font-medium">{t("admin.colExpiry")}</th>
+                  <th scope="col" className="px-3 py-2 font-medium">{t("admin.colActions")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -177,10 +181,10 @@ export default async function AdminPage() {
                     </td>
                     <td className="px-3 py-2">{row.hoursAvailable}</td>
                     <td className="px-3 py-2">{row.hoursThisMonth}</td>
-                    <td className="px-3 py-2">{formatUsd(row.totalSpentUsd)}</td>
+                    <td className="px-3 py-2">{formatUsd(row.totalSpentUsd, locale)}</td>
                     <td className="px-3 py-2">
                       {row.nextExpiration
-                        ? DateTime.fromJSDate(row.nextExpiration).toFormat(
+                        ? DateTime.fromJSDate(row.nextExpiration).setLocale(locale).toFormat(
                             "dd LLL yyyy",
                           )
                         : "—"}
@@ -201,21 +205,21 @@ export default async function AdminPage() {
       </section>
 
       <section>
-        <h2 className="mb-3 text-lg font-semibold">Teachers</h2>
+        <h2 className="mb-3 text-lg font-semibold">{t("admin.teachersTitle")}</h2>
         <div className="mb-4">
           <InviteTeacherForm />
         </div>
         {teachers.length === 0 ? (
-          <p className="text-sm text-neutral-600">No teachers yet.</p>
+          <p className="text-sm text-neutral-600">{t("admin.noTeachers")}</p>
         ) : (
           <div className="overflow-x-auto rounded border">
             <table className="w-full text-left text-sm">
               <thead className="border-b bg-neutral-50 text-xs text-neutral-600 dark:bg-neutral-900">
                 <tr>
-                  <th scope="col" className="px-3 py-2 font-medium">Teacher</th>
-                  <th scope="col" className="px-3 py-2 font-medium">Languages</th>
-                  <th scope="col" className="px-3 py-2 font-medium">Timezone</th>
-                  <th scope="col" className="px-3 py-2 font-medium">Actions</th>
+                  <th scope="col" className="px-3 py-2 font-medium">{t("admin.colTeacher")}</th>
+                  <th scope="col" className="px-3 py-2 font-medium">{t("admin.colLanguages")}</th>
+                  <th scope="col" className="px-3 py-2 font-medium">{t("common.timezone")}</th>
+                  <th scope="col" className="px-3 py-2 font-medium">{t("admin.colActions")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -229,7 +233,7 @@ export default async function AdminPage() {
                       <div className="text-xs text-neutral-500">{teacher.user.email}</div>
                     </td>
                     <td className="px-3 py-2">
-                      {teacher.idiomas.map((i) => idiomaLabels[i]).join(", ")}
+                      {teacher.idiomas.map((i) => idiomaLabel(t, i)).join(", ")}
                     </td>
                     <td className="px-3 py-2">{teacher.zonaHoraria}</td>
                     <td className="px-3 py-2">
@@ -254,7 +258,7 @@ export default async function AdminPage() {
       </section>
 
       <section>
-        <h2 className="mb-3 text-lg font-semibold">Admins</h2>
+        <h2 className="mb-3 text-lg font-semibold">{t("admin.adminsTitle")}</h2>
         <div className="mb-4">
           <InviteAdminForm />
         </div>
@@ -262,9 +266,9 @@ export default async function AdminPage() {
           <table className="w-full text-left text-sm">
             <thead className="border-b bg-neutral-50 text-xs text-neutral-600 dark:bg-neutral-900">
               <tr>
-                <th scope="col" className="px-3 py-2 font-medium">Admin</th>
-                <th scope="col" className="px-3 py-2 font-medium">Since</th>
-                <th scope="col" className="px-3 py-2 font-medium">Actions</th>
+                <th scope="col" className="px-3 py-2 font-medium">{t("admin.colAdmin")}</th>
+                <th scope="col" className="px-3 py-2 font-medium">{t("admin.colSince")}</th>
+                <th scope="col" className="px-3 py-2 font-medium">{t("admin.colActions")}</th>
               </tr>
             </thead>
             <tbody>
@@ -278,11 +282,11 @@ export default async function AdminPage() {
                     <div className="text-xs text-neutral-500">{a.email}</div>
                   </td>
                   <td className="px-3 py-2">
-                    {DateTime.fromJSDate(a.createdAt).toFormat("dd LLL yyyy")}
+                    {DateTime.fromJSDate(a.createdAt).setLocale(locale).toFormat("dd LLL yyyy")}
                   </td>
                   <td className="px-3 py-2">
                     {a.id === user.id ? (
-                      <span className="text-xs text-neutral-500">You</span>
+                      <span className="text-xs text-neutral-500">{t("admin.you")}</span>
                     ) : (
                       <DeleteUserButton userId={a.id} nombre={a.nombre} />
                     )}

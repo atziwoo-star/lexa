@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
 import { AuthShell } from "@/components/auth-shell";
+import { useT } from "@/components/i18n-provider";
+import { createClient } from "@/lib/supabase/client";
 
 export function AcceptInviteForm() {
+  const { t } = useT();
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -66,16 +68,13 @@ export function AcceptInviteForm() {
   }
 
   return (
-    <AuthShell
-      title="Welcome to Lexa"
-      subtitle="Set a password to finish setting up your teacher account."
-    >
+    <AuthShell title={t("auth.welcomeTitle")} subtitle={t("auth.inviteSubtitle")}>
       {!ready ? (
-        <p className="text-sm text-neutral-600">Verifying your invite link...</p>
+        <p className="text-sm text-neutral-600">{t("auth.verifyingInvite")}</p>
       ) : (
         <form onSubmit={handleSubmit} className="flex flex-col gap-3">
           <label className="flex flex-col gap-1 text-sm font-medium">
-            <span>Password</span>
+            <span>{t("common.password")}</span>
             <input
               autoComplete="new-password"
               type="password"
@@ -88,7 +87,7 @@ export function AcceptInviteForm() {
           </label>
           {error && (
             <p role="alert" className="text-sm text-red-600">
-              {error} — if this link expired, ask your admin to invite you again.
+              {error} — {t("auth.inviteExpiredHint")}
             </p>
           )}
           <button
@@ -96,7 +95,7 @@ export function AcceptInviteForm() {
             disabled={loading}
             className="rounded bg-brand-600 px-3 py-2 text-white transition-all hover:scale-[1.02] hover:bg-brand-700 hover:shadow-md active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:shadow-none"
           >
-            {loading ? "Saving..." : "Set password and continue"}
+            {loading ? t("common.saving") : t("auth.setPasswordContinue")}
           </button>
         </form>
       )}

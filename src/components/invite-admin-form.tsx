@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useT } from "@/components/i18n-provider";
 
 export function InviteAdminForm() {
   const router = useRouter();
+  const { t } = useT();
   const [nombre, setNombre] = useState("");
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
@@ -13,11 +15,7 @@ export function InviteAdminForm() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (
-      !window.confirm(
-        `Invite ${email} as an admin? Admins have full access: students, teachers, payments, pricing, and deleting accounts.`,
-      )
-    ) {
+    if (!window.confirm(t("admin.inviteAdminConfirm", { email }))) {
       return;
     }
 
@@ -34,11 +32,11 @@ export function InviteAdminForm() {
     setLoading(false);
 
     if (!res.ok) {
-      setError(data.error ?? "Failed to send invite");
+      setError(data.error ?? t("admin.inviteFailed"));
       return;
     }
 
-    setMessage(`Invite sent to ${email}.`);
+    setMessage(t("admin.inviteSent", { email }));
     setNombre("");
     setEmail("");
     router.refresh();
@@ -51,7 +49,7 @@ export function InviteAdminForm() {
     >
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="flex flex-col gap-1 text-sm font-medium">
-          <span>Name</span>
+          <span>{t("common.name")}</span>
           <input
             autoComplete="off"
             type="text"
@@ -62,7 +60,7 @@ export function InviteAdminForm() {
           />
         </label>
         <label className="flex flex-col gap-1 text-sm font-medium">
-          <span>Email</span>
+          <span>{t("common.email")}</span>
           <input
             autoComplete="off"
             type="email"
@@ -82,7 +80,7 @@ export function InviteAdminForm() {
         disabled={loading}
         className="self-start rounded bg-brand-600 px-3 py-1.5 text-sm text-white transition-all hover:scale-[1.03] hover:bg-brand-700 hover:shadow-md active:scale-95 disabled:opacity-50 disabled:hover:scale-100 disabled:hover:shadow-none"
       >
-        {loading ? "Sending..." : "Send admin invite"}
+        {loading ? t("common.sending") : t("admin.sendAdminInvite")}
       </button>
     </form>
   );
