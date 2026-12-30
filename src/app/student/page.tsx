@@ -11,6 +11,7 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { getT } from "@/lib/i18n/server";
 import { PastClassesList, type PastClassForClient } from "@/components/past-classes-list";
 import { getHourlyPriceUsd } from "@/lib/settings";
+import { getLivePromociones } from "@/lib/promociones";
 
 export default async function StudentPage({
   searchParams,
@@ -41,6 +42,7 @@ export default async function StudentPage({
     }),
     getHourlyPriceUsd(),
   ]);
+  const promociones = await getLivePromociones();
 
   const hoursBalance = hourPackages.reduce(
     (total, pkg) =>
@@ -102,7 +104,7 @@ export default async function StudentPage({
         <p className="text-sm text-neutral-600">{t("student.hoursAvailable")}</p>
         <p className="text-3xl font-semibold">{hoursBalance}</p>
         <div className="mt-3">
-          <BuyHoursPanel pricePerHourUsd={pricePerHourUsd} />
+          <BuyHoursPanel pricePerHourUsd={pricePerHourUsd} promociones={promociones} />
         </div>
       </section>
 

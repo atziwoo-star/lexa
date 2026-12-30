@@ -7,6 +7,7 @@ import { SignOutButton } from "@/components/sign-out-button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { idiomaLabel } from "@/lib/i18n/translate";
+import { idiomaLabels } from "@/lib/labels";
 import { getT } from "@/lib/i18n/server";
 import { InviteTeacherForm } from "@/components/invite-teacher-form";
 import { PromoteStudentButton } from "@/components/promote-student-button";
@@ -15,6 +16,9 @@ import { EditTeacherButton } from "@/components/edit-teacher-button";
 import { EditPricingForm } from "@/components/edit-pricing-form";
 import { InviteAdminForm } from "@/components/invite-admin-form";
 import { MakeAdminButton } from "@/components/make-admin-button";
+import { LevelSelect } from "@/components/level-select";
+import { PromotionsAdmin } from "@/components/promotions-admin";
+import { promocionEstado } from "@/lib/promociones";
 import { AnalyticsSummary } from "@/components/analytics-summary";
 
 function formatUsd(amount: number, locale: string) {
@@ -32,10 +36,16 @@ export default async function AdminPage() {
   const monthStart = DateTime.now().startOf("month").toJSDate();
   const now = new Date();
 
-  const [students, teachers, admins, payments, settings] = await Promise.all([
+  const [students, teachers, admins, payments, settings, promociones] = await Promise.all([
     prisma.user.findMany({
       where: { rol: "ALUMNO" },
-      include: { hourPackages: true },
+      include: {
+        hourPackages: true,
+        bookings: {
+          where: { estado: "CONFIRMADA" },
+          include: { slot: { select: { idioma: true } } },
+        },
+      },
       orderBy: { createdAt: "desc" },
     }),
     prisma.teacher.findMany({
@@ -48,6 +58,7 @@ export default async function AdminPage() {
     }),
     prisma.payment.findMany({ where: { estado: "COMPLETADO" } }),
     prisma.appSettings.findUniqueOrThrow({ where: { id: "default" } }),
+    prisma.promocion.findMany({ orderBy: { createdAt: "desc" } }),
   ]);
 
   const totalRevenueUsd = payments.reduce(
@@ -78,9 +89,18 @@ export default async function AdminPage() {
       .map((pkg) => pkg.fechaVencimiento)
       .sort((a, b) => a.getTime() - b.getTime())[0];
 
+    // Languages come from confirmed bookings: students have no language field of their own.
+    const classesByLanguage: Record<string, number> = {};
+    for (const booking of student.bookings) {
+      const idioma = booking.slot.idioma;
+      classesByLanguage[idioma] = (classesByLanguage[idioma] ?? 0) + 1;
+    }
+
     return {
       id: student.id,
       nombre: student.nombre,
+      classesByLanguage,
+      nivel: student.nivel,
       email: student.email,
       hoursAvailable,
       hoursThisMonth,
@@ -96,6 +116,75 @@ export default async function AdminPage() {
   const activeStudentCount = studentRows.filter(
     (row) => row.hoursAvailable > 0,
   ).length;
+
+  // Students grouped by the language they are booking. A student taking two
+  // languages appears in both groups, with the classes counted per language.
+  const groups = Object.keys(idiomaLabels)
+    .map((idioma) => ({
+      idioma,
+      rows: studentRows.filter((row) => (row.classesByLanguage[idioma] ?? 0) > 0),
+    }))
+    .filter((group) => group.rows.length > 0);
+  const unassignedRows = studentRows.filter(
+    (row) => Object.keys(row.classesByLanguage).length === 0,
+  );
+
+  function studentTable(rows: typeof studentRows, idioma: string | null) {
+    return (
+      <div className="overflow-x-auto rounded border">
+        <table className="w-full text-left text-sm">
+          <thead className="border-b bg-neutral-50 text-xs text-neutral-600 dark:bg-neutral-900">
+            <tr>
+              <th scope="col" className="px-3 py-2 font-medium">{t("admin.colStudent")}</th>
+              <th scope="col" className="px-3 py-2 font-medium">{t("admin.colClasses")}</th>
+              <th scope="col" className="px-3 py-2 font-medium">{t("admin.colLevel")}</th>
+              <th scope="col" className="px-3 py-2 font-medium">{t("admin.colHoursAvailable")}</th>
+              <th scope="col" className="px-3 py-2 font-medium">{t("admin.colBoughtMonth")}</th>
+              <th scope="col" className="px-3 py-2 font-medium">{t("admin.colSpent")}</th>
+              <th scope="col" className="px-3 py-2 font-medium">{t("admin.colExpiry")}</th>
+              <th scope="col" className="px-3 py-2 font-medium">{t("admin.colActions")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr
+                key={row.id}
+                className="border-b transition-colors last:border-0 hover:bg-neutral-50 dark:hover:bg-neutral-900"
+              >
+                <td className="px-3 py-2">
+                  <div className="font-medium">{row.nombre}</div>
+                  <div className="text-xs text-neutral-500">{row.email}</div>
+                </td>
+                <td className="px-3 py-2">
+                  {idioma ? row.classesByLanguage[idioma] ?? 0 : "—"}
+                </td>
+                <td className="px-3 py-2">
+                  <LevelSelect userId={row.id} nombre={row.nombre} nivel={row.nivel} />
+                </td>
+                <td className="px-3 py-2">{row.hoursAvailable}</td>
+                <td className="px-3 py-2">{row.hoursThisMonth}</td>
+                <td className="px-3 py-2">{formatUsd(row.totalSpentUsd, locale)}</td>
+                <td className="px-3 py-2">
+                  {row.nextExpiration
+                    ? DateTime.fromJSDate(row.nextExpiration).setLocale(locale).toFormat(
+                        "dd LLL yyyy",
+                      )
+                    : "—"}
+                </td>
+                <td className="px-3 py-2">
+                  <div className="flex flex-col items-start gap-2">
+                    <PromoteStudentButton userId={row.id} />
+                    <MakeAdminButton userId={row.id} nombre={row.nombre} />
+                    <DeleteUserButton userId={row.id} nombre={row.nombre} />
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
 
   return (
     <main id="main-content" className="animate-fade-in-up mx-auto flex w-full max-w-4xl flex-1 flex-col gap-8 p-6">
@@ -153,53 +242,49 @@ export default async function AdminPage() {
       </section>
 
       <section>
+        <h2 className="mb-3 text-lg font-semibold">{t("promo.title")}</h2>
+        <PromotionsAdmin
+          promociones={promociones.map((p) => ({
+            id: p.id,
+            nombre: p.nombre,
+            horas: p.horas,
+            precioUsd: Number(p.precioUsd),
+            activa: p.activa,
+            desde: p.desde?.toISOString() ?? null,
+            hasta: p.hasta?.toISOString() ?? null,
+            estado: promocionEstado(p),
+          }))}
+        />
+      </section>
+
+      <section>
         <h2 className="mb-3 text-lg font-semibold">{t("admin.studentsTitle")}</h2>
         {studentRows.length === 0 ? (
           <p className="text-sm text-neutral-600">{t("admin.noStudents")}</p>
         ) : (
-          <div className="overflow-x-auto rounded border">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b bg-neutral-50 text-xs text-neutral-600 dark:bg-neutral-900">
-                <tr>
-                  <th scope="col" className="px-3 py-2 font-medium">{t("admin.colStudent")}</th>
-                  <th scope="col" className="px-3 py-2 font-medium">{t("admin.colHoursAvailable")}</th>
-                  <th scope="col" className="px-3 py-2 font-medium">{t("admin.colBoughtMonth")}</th>
-                  <th scope="col" className="px-3 py-2 font-medium">{t("admin.colSpent")}</th>
-                  <th scope="col" className="px-3 py-2 font-medium">{t("admin.colExpiry")}</th>
-                  <th scope="col" className="px-3 py-2 font-medium">{t("admin.colActions")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {studentRows.map((row) => (
-                  <tr
-                    key={row.id}
-                    className="border-b transition-colors last:border-0 hover:bg-neutral-50 dark:hover:bg-neutral-900"
-                  >
-                    <td className="px-3 py-2">
-                      <div className="font-medium">{row.nombre}</div>
-                      <div className="text-xs text-neutral-500">{row.email}</div>
-                    </td>
-                    <td className="px-3 py-2">{row.hoursAvailable}</td>
-                    <td className="px-3 py-2">{row.hoursThisMonth}</td>
-                    <td className="px-3 py-2">{formatUsd(row.totalSpentUsd, locale)}</td>
-                    <td className="px-3 py-2">
-                      {row.nextExpiration
-                        ? DateTime.fromJSDate(row.nextExpiration).setLocale(locale).toFormat(
-                            "dd LLL yyyy",
-                          )
-                        : "—"}
-                    </td>
-                    <td className="px-3 py-2">
-                      <div className="flex flex-col items-start gap-2">
-                        <PromoteStudentButton userId={row.id} />
-                        <MakeAdminButton userId={row.id} nombre={row.nombre} />
-                        <DeleteUserButton userId={row.id} nombre={row.nombre} />
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="flex flex-col gap-6">
+            {groups.map((group) => (
+              <div key={group.idioma} className="flex flex-col gap-2">
+                <h3 className="text-base font-medium">
+                  {idiomaLabel(t, group.idioma)}{" "}
+                  <span className="text-sm font-normal text-neutral-500">
+                    · {t("admin.studentCount", { count: group.rows.length })}
+                  </span>
+                </h3>
+                {studentTable(group.rows, group.idioma)}
+              </div>
+            ))}
+            {unassignedRows.length > 0 && (
+              <div className="flex flex-col gap-2">
+                <h3 className="text-base font-medium">
+                  {t("admin.noClassesYet")}{" "}
+                  <span className="text-sm font-normal text-neutral-500">
+                    · {t("admin.studentCount", { count: unassignedRows.length })}
+                  </span>
+                </h3>
+                {studentTable(unassignedRows, null)}
+              </div>
+            )}
           </div>
         )}
       </section>

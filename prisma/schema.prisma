@@ -226,3 +226,18 @@ model ClassSession {
 
   @@map("classes_sessions")
 }
+
+// Admin-created offers (fixed hours at a fixed price). Students see one only
+// while it is active and inside its optional start/end window.
+model Promocion {
+  id        String    @id @default(cuid())
+  nombre    String
+  horas     Int
+  precioUsd Decimal   @map("precio_usd") @db.Decimal(10, 2)
+  activa    Boolean   @default(false)
+  desde     DateTime?
+  hasta     DateTime?
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  @@map("promociones")
+}

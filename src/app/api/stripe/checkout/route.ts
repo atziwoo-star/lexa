@@ -4,10 +4,14 @@ import { getStripe } from "@/lib/stripe";
 import { getCurrentUser } from "@/lib/auth";
 import { getHourlyPriceUsd } from "@/lib/settings";
 import { getUsdToMxnRate } from "@/lib/fx";
+import { prisma } from "@/lib/prisma";
+import { isPromocionLive } from "@/lib/promociones";
 
-const checkoutSchema = z.object({
-  horas: z.number().int().positive().max(100),
-});
+// Either a number of hours at the standard hourly price, or a live promotion.
+const checkoutSchema = z.union([
+  z.object({ horas: z.number().int().positive().max(100) }),
+  z.object({ promocionId: z.string().min(1).max(64) }),
+]);
 
 export async function POST(request: Request) {
   const user = await getCurrentUser();
@@ -15,8 +19,42 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
   }
 
-  const body = checkoutSchema.parse(await request.json());
-  const precioBaseUsd = await getHourlyPriceUsd();
+  const parsed = checkoutSchema.safeParse(await request.json().catch(() => null));
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Invalid purchase" }, { status: 400 });
+  }
+  const body = parsed.data;
+
+  // Work out what is being sold: hours at the hourly price, or a promotion's
+  // fixed price for its hours (only while it is live).
+  let horas: number; // class hours credited
+  let unitUsd: number; // price of one line item, in USD
+  let quantity: number;
+  let nombreProducto: string;
+  let promocionId: string | null = null;
+
+  if ("promocionId" in body) {
+    const promo = await prisma.promocion.findUnique({
+      where: { id: body.promocionId },
+    });
+    if (!promo || !isPromocionLive(promo)) {
+      return NextResponse.json(
+        { error: "This offer is no longer available" },
+        { status: 409 },
+      );
+    }
+    horas = promo.horas;
+    unitUsd = Number(promo.precioUsd);
+    quantity = 1;
+    nombreProducto = `${promo.horas} class hours — ${promo.nombre} — Lexa`;
+    promocionId = promo.id;
+  } else {
+    horas = body.horas;
+    unitUsd = await getHourlyPriceUsd();
+    quantity = body.horas;
+    nombreProducto = "Class hour — Lexa";
+  }
+  const montoUsd = unitUsd * quantity;
 
   // Prices are set in USD, but Adaptive Pricing (which shows each customer
   // their local currency) only works when the session is in one of the
@@ -32,8 +70,7 @@ export async function POST(request: Request) {
       { status: 503 },
     );
   }
-  const montoUsd = precioBaseUsd * body.horas;
-  const unitAmountMxnCents = Math.round(precioBaseUsd * usdToMxn * 100);
+  const unitAmountMxnCents = Math.round(unitUsd * usdToMxn * 100);
 
   const session = await getStripe().checkout.sessions.create({
     mode: "payment",
@@ -44,17 +81,18 @@ export async function POST(request: Request) {
         price_data: {
           currency: "mxn",
           unit_amount: unitAmountMxnCents,
-          product_data: { name: "Class hour — Lexa" },
+          product_data: { name: nombreProducto },
         },
-        quantity: body.horas,
+        quantity,
       },
     ],
     // The webhook records montoUsd for revenue stats, since the charge
     // itself is in MXN (or the customer's local currency).
     metadata: {
       userId: user.id,
-      horas: String(body.horas),
+      horas: String(horas),
       montoUsd: montoUsd.toFixed(2),
+      ...(promocionId ? { promocionId } : {}),
     },
     success_url: `${process.env.NEXT_PUBLIC_APP_URL}/student?purchase=success`,
     cancel_url: `${process.env.NEXT_PUBLIC_APP_URL}/student?purchase=cancelled`,
